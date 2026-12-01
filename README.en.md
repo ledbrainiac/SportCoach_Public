@@ -108,8 +108,17 @@ time to fall asleep, a fuelling log and a body map for aches and pains.
 
 ## Privacy
 
-Everything stays in your browser. There is no account, no server and no tracking.
-Your entries are stored locally only, and optionally in a folder on your computer.
+Your entries stay in your browser, and optionally in a folder on your computer. There is
+no account and no tracking, and nothing is uploaded. Two things come from the network:
+
+- **The page itself** is served by GitHub Pages when you open it online.
+- **Maps:** when you open a session with a GPS route, your browser loads the map images
+  (tiles) from `sgx.geodatenzentrum.de` (German Federal Agency for Cartography and
+  Geodesy). The requests contain the map type, zoom level and tile numbers, i.e. the
+  approximate location of the route; as with any request, the server also sees your IP
+  address. The route itself and your training and health data are not sent. “No map”
+  above the route turns this off; the choice is remembered in your browser. The map is
+  on the first time you open a route.
 
 ## Feedback
 

@@ -109,8 +109,18 @@ Einschlafzeit, Verpflegungs-Log und eine Körperkarte für Beschwerden.
 
 ## Datenschutz
 
-Alles bleibt in deinem Browser. Es gibt kein Konto, keinen Server und kein Tracking.
-Deine Einträge werden nur lokal gespeichert, auf Wunsch in einem Ordner auf deinem Rechner.
+Deine Einträge bleiben in deinem Browser, auf Wunsch in einem Ordner auf deinem Rechner.
+Es gibt kein Konto und kein Tracking, und es wird nichts hochgeladen. Zwei Dinge kommen
+aus dem Netz:
+
+- **Die Seite selbst** liefert GitHub Pages aus, wenn du sie online öffnest.
+- **Karten:** Öffnest du eine Einheit mit GPS-Strecke, lädt dein Browser die Kartenbilder
+  (Kacheln) von `sgx.geodatenzentrum.de` (Bundesamt für Kartographie und Geodäsie). Die
+  Anfragen enthalten Kartenart, Zoomstufe und Kachelnummern, also den ungefähren Ort der
+  Strecke; der Server sieht dabei wie bei jedem Abruf auch deine IP-Adresse. Die Strecke
+  selbst und deine Trainings- und Gesundheitsdaten werden nicht gesendet. Mit „Keine Karte“
+  über der Strecke schaltest du das ab; die Wahl wird im Browser gemerkt. Beim ersten
+  Öffnen ist die Karte an.
 
 ## Feedback
 
