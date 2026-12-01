@@ -1117,7 +1117,7 @@ button.medal:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     <span><b>Die Datei wurde außerhalb geändert (z. B. Import) – bitte neu laden.</b> Deine letzte Änderung wurde nicht gespeichert, damit die neueren Daten in der Datei nicht überschrieben werden.</span>
     <button class="pri" id="btnConflictReload">Neu laden</button>
   </div>
-  <div id="publicBanner" class="demo" style="margin-bottom:12px"><span><b>Öffentliche Vorschau.</b> Ein früher Stand von SportCoach zum Ausprobieren. Alles bleibt in deinem Browser, nichts wird hochgeladen. Keine medizinische Beratung. Rückmeldung gern per <a href="mailto:brams@posteo.de?subject=SportCoach%20Feedback">E-Mail</a> oder über <a href="https://github.com/ledbrainiac/SportCoach_Public/issues/new?template=feedback.yml" target="_blank" rel="noopener">GitHub</a>.</span></div>
+  <div id="publicBanner" class="demo" style="margin-bottom:12px" translate="no"><span class="pb-de"><b>Öffentliche Vorschau.</b> Ein früher Stand von SportCoach zum Ausprobieren. Alles bleibt in deinem Browser, nichts wird hochgeladen. Keine medizinische Beratung. Rückmeldung gern per <a href="mailto:brams@posteo.de?subject=SportCoach%20Feedback">E-Mail</a> oder über <a href="https://github.com/ledbrainiac/SportCoach_Public/issues/new?template=feedback.yml" target="_blank" rel="noopener">GitHub</a>.</span><span class="pb-en"><b>Public preview.</b> An early version of SportCoach to try out. Everything stays in your browser, nothing is uploaded. Not medical advice. Feedback welcome by <a href="mailto:brams@posteo.de?subject=SportCoach%20Feedback">email</a> or on <a href="https://github.com/ledbrainiac/SportCoach_Public/issues/new?template=feedback.yml" target="_blank" rel="noopener">GitHub</a>.</span></div>
   <div id="demoBanner" class="demo" hidden>
     <span><b>Demo-Daten.</b> Du siehst Beispielwerte, damit die Diagramme etwas zeigen. Sie werden nicht gespeichert und verschwinden beim ersten echten Eintrag.</span>
     <button class="sec small" id="demoClear">Demo entfernen</button>
@@ -7553,7 +7553,7 @@ document.addEventListener('click',e=>{
   await initFolder();
 })();
 </script>
-<style>.linuxOnly,[data-corossync]{display:none!important}</style>
+<style>.linuxOnly,[data-corossync]{display:none!important}html[lang="en"] .pb-de{display:none}html:not([lang="en"]) .pb-en{display:none}</style>
 <script>/* Öffentliche Vorschau: lokale Abgleich-Werkzeuge gibt es hier nicht */
 window.startCorosSync=function(){ try{ toast("In der öffentlichen Vorschau nicht verfügbar."); }catch(e){} };</script>
 </body>

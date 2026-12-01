@@ -5,6 +5,10 @@
 <h1 align="center">SportCoach – öffentliche Vorschau</h1>
 
 <p align="center">
+  <b>Deutsch</b> · <a href="README.en.md">English</a>
+</p>
+
+<p align="center">
   Ein persönliches Lauf-Cockpit, das Training, Erholung und Befinden zusammenführt
   und dir jeden Tag sagt, ob heute Training dran ist.<br>
   <strong><a href="https://ledbrainiac.github.io/SportCoach_Public/">Im Browser ausprobieren</a></strong>
@@ -27,6 +31,9 @@ mit deinen eigenen Daten:
 - **FIT-Dateien deiner Uhr laden:** unter *Daten & Einstellungen → Importe → FIT-Dateien wählen*.
   Mehrfachauswahl ist möglich, Duplikate werden erkannt.
 - **Werte von Hand eintragen:** Check-in am Morgen, Tagesprotokoll, Körperkarte, Einheiten.
+
+**Die App gibt es auf Deutsch und Englisch.** Sie richtet sich nach der Sprache deines
+Browsers; umstellen kannst du unter *Daten & Einstellungen*.
 
 Die Vorschau ist eine einzelne HTML-Datei. Du kannst sie auch herunterladen und lokal
 öffnen. Am besten läuft sie in Chrome oder Edge.

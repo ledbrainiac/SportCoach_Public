@@ -1,0 +1,137 @@
+<p align="center">
+  <img src="assets/logo.svg" width="72" alt="SportCoach logo">
+</p>
+
+<h1 align="center">SportCoach – public preview</h1>
+
+<p align="center">
+  <a href="README.md">Deutsch</a> · <b>English</b>
+</p>
+
+<p align="center">
+  A personal running cockpit that brings together training, recovery and wellbeing
+  and tells you every day whether today is a training day.<br>
+  <strong><a href="https://ledbrainiac.github.io/SportCoach_Public/">Try it in your browser</a></strong>
+  · <a href="mailto:brams@posteo.de?subject=SportCoach%20Feedback">Feedback by email</a>
+  · <a href="https://github.com/ledbrainiac/SportCoach_Public/issues/new?template=feedback.yml">Feedback on GitHub</a>
+</p>
+
+<p align="center">
+  <img src="docs/bilder/en/tour.gif" width="860" alt="Tour: Today, Recovery, Running, Load">
+</p>
+
+---
+
+## What is this?
+
+An early version of SportCoach to try out. The app starts with sample data so you can
+see right away how it works. Click **“Remove demo”** to start with your own data:
+
+- **Load FIT files from your watch:** under *Data & settings → Imports → Choose FIT files*.
+  You can select several files at once; duplicates are detected.
+- **Enter values by hand:** morning check-in, daily log, body map, sessions.
+
+**The app is available in English and German.** It follows your browser language;
+you can switch under *Data & settings*.
+
+The preview is a single HTML file. You can also download it and open it locally.
+It works best in Chrome or Edge.
+
+## A look inside
+
+### Can I train today?
+
+The home page combines load, HRV, resting heart rate and wellbeing into a readiness
+score for the day, and shows your load ratio and the next seven days.
+
+<img src="docs/bilder/en/today.png" alt="Today page with readiness, load ratio and week overview">
+
+### Recovery on one timeline
+
+HRV, resting heart rate, sleep and wellbeing are stacked on one time axis. Hover over
+one chart and the cursor follows in all the others, so connections jump out.
+
+<img src="docs/bilder/en/recovery.png" alt="Recovery page with metrics and trends">
+
+<p align="center">
+  <img src="docs/bilder/en/chart-cursor.gif" width="860" alt="Animated cursor moving over the resting heart rate chart with daily values">
+</p>
+
+### Running and load
+
+<table>
+  <tr>
+    <td><img src="docs/bilder/en/running.png" alt="Running page with weekly volume, pace and prediction"></td>
+    <td><img src="docs/bilder/en/load.png" alt="Load page with daily training load and load ratio"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Running:</b> volume against the plan, pace at the same heart rate, race prediction</sub></td>
+    <td align="center"><sub><b>Load:</b> daily load, acute and chronic load, monotony</sub></td>
+  </tr>
+</table>
+
+### Training overview
+
+<table>
+  <tr>
+    <td><img src="docs/bilder/en/sessions.png" alt="List of recent runs"></td>
+    <td><img src="docs/bilder/en/training.png" alt="Training time per week by type"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Sessions:</b> every run with distance, pace, heart rate and RPE</sub></td>
+    <td align="center"><sub><b>Strength & training:</b> training time per week by type</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/bilder/en/calendar.png" alt="Monthly calendar with plan and sessions"></td>
+    <td><img src="docs/bilder/en/records.png" alt="Personal bests and rankings"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Calendar:</b> plan, events and completed sessions for the month</sub></td>
+    <td align="center"><sub><b>Records:</b> personal bests and top 10 per metric</sub></td>
+  </tr>
+</table>
+
+### Experimental analyses
+
+New ideas to try, such as heart rate drift, HRV variability, monotony and strain,
+time to fall asleep, a fuelling log and a body map for aches and pains.
+
+<img src="docs/bilder/en/experimental.png" alt="Overview of experimental analyses">
+
+### Dark or light
+
+<p align="center">
+  <img src="docs/bilder/en/dark-light.gif" width="860" alt="Switching between dark and light mode">
+</p>
+
+<sub>All images show the built-in sample data.</sub>
+
+## Privacy
+
+Everything stays in your browser. There is no account, no server and no tracking.
+Your entries are stored locally only, and optionally in a folder on your computer.
+
+## Feedback
+
+I'm especially interested in:
+
+- What do you like, what is unclear?
+- What is missing for your training?
+- Which watch do you use?
+
+Write to **[brams@posteo.de](mailto:brams@posteo.de?subject=SportCoach%20Feedback)**
+or use the [feedback template on GitHub](https://github.com/ledbrainiac/SportCoach_Public/issues/new?template=feedback.yml).
+Please don't send any health data.
+
+## What's next
+
+This preview is the basis for a new app with the same interface: a core written in
+Rust, extensible modules, automatic sync with COROS and Garmin, and a coach that
+explains every recommendation. Linux and Windows first, later macOS, iOS and Android.
+
+## Disclaimer
+
+SportCoach gives training recommendations and does not provide diagnoses. For symptoms
+such as chest pain, shortness of breath or fever, please see a doctor.
+
+© 2026 ledbrainiac. All rights reserved. Viewing and trying it out is explicitly welcome.
