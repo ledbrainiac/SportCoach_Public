@@ -1724,29 +1724,300 @@ async function initFolder(){
 function ensureReal(){
   if(!demo) return true;
   if(!confirm('Die Demo-Daten werden entfernt und deine echten Daten beginnen. Fortfahren?')) return false;
-  db = emptyDb(); demo=false; $('#demoBanner').hidden=true; return true;
+  db = emptyDb(); demo=false; demoExtrasOff(); $('#demoBanner').hidden=true; return true;
 }
 function rng(seed){ return ()=>{ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+/* ---------- Demo-Daten ----------
+   Fiktiver Läufer (38 J.) auf dem Weg zu seinem ersten Halbmarathon, dem „Seestadt-Halbmarathon“.
+   Der Coach-Plan läuft 26 Wochen, heute ist Woche 7 (Grundlage, erstes Drittel der Vorbereitung).
+   Davor gut ein Jahr Verlauf mit Wettkämpfen, Bestzeiten, Erkältung, Urlaub und Schuhwechsel, damit alle Seiten,
+   Abzeichen und experimentellen Karten etwas zeigen. Alle Daten hängen am heutigen Datum und veralten deshalb nicht.
+   Nur im Speicher, wird nie gespeichert. Uhr-, Wetter- und Streckendaten (sonst Dateien im Datenordner) setzt demoExtrasOn(). */
+const DEMO_PLAN_WEEKS=26, DEMO_WEEK_NOW=7, DEMO_EV_HM='demo-ev-hm';
+let demoExtra=null;
 function makeDemo(){
-  const d=emptyDb(), R=rng(11), start=addDays(today(),-83);
-  const cl = v => Math.max(1,Math.min(5,Math.round(v)));
-  dayRange(start,today()).forEach((day,i)=>{
-    const wd=(new Date(day+'T12:00:00').getDay()+6)%7, wk=Math.floor(i/7);
-    const spike = wk===9 ? 1.4 : 1, build = 1+wk*0.03, tired = (wk===9 && wd>=3) || (wk===10 && wd<=1) ? 1 : 0;
-    const add=(type,dur,km,hr,rpe)=>d.sessions.push({id:'demo-'+i+type, date:day, type, durationMin:Math.round(dur), distanceKm:km?Math.round(km*100)/100:null, avgHr:hr||null, rpe, source:'demo', note:''});
-    if(wd===1){ const km=8*build*spike; add('Lauf', km*(5.8-wk*0.02), km, Math.round(141+R()*6), 4); }
-    if(wd===3){ const km=10*build*spike; add('Lauf', km*(5.2-wk*0.02), km, Math.round(157+R()*5), 7); }
-    if(wd===6){ const km=Math.min(22,14+wk*0.6)*spike; add('Lauf', km*(6.0-wk*0.02), km, Math.round(145+R()*5), 6); }
-    if(wd===0||wd===4){ add('Kraft', 40+R()*10, null, null, wd===0?7:6); }
-    if(wd===2 || wd===5){ add('Core', 20, null, null, 4); }
-    d.checkins.push({date:day,
-      sleepQ:cl(4-tired*1.5+(R()-.5)*2), energy:cl(4-tired*1.8+(R()-.5)*2), soreness:cl(3.8-tired*1.5+(R()-.5)*2),
-      stressFeel:cl(3.6+(R()-.5)*2), mood:cl(4-tired+(R()-.5)*2), motivation:cl(4.2-tired+(R()-.5)*2),
-      sleepH:Math.round((7.2-tired*0.8+(R()-.5)*1.2)*10)/10, hrv:Math.round(55+wk*0.4-tired*9+(R()-.5)*9),
-      rhr:Math.round(51-wk*0.1+tired*5+(R()-.5)*3), corosStress:Math.round(26+tired*12+R()*10),
-      weightKg:Math.round((75.4-wk*0.05+(R()-.5)*0.8)*10)/10, sick:'', note:''});
+  const R=rng(2027), T=today(), W0=weekStart(T), PS=addDays(W0,-7*(DEMO_WEEK_NOW-1)), RACE=addDays(PS,7*(DEMO_PLAN_WEEKS-1)+6);
+  const HS=addDays(PS,-7*46), d=emptyDb(), X={health:{}, weather:{}};
+  d.profile={...d.profile, age:38, weightKg:74.5, heightCm:179};
+  const rr=(a,b)=>a+(b-a)*R(), ri=(a,b)=>Math.round(rr(a,b)), cl=v=>Math.max(1,Math.min(5,Math.round(v))), r1=v=>Math.round(v*10)/10;
+  const wdOf=day=>(new Date(day+'T12:00:00').getDay()+6)%7, dd=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
+  const at=(day,h)=>{ const x=new Date(day+'T00:00:00'); x.setMinutes(Math.round(h*60)); return x.toISOString(); };
+  const hhmmOf=m=>{ m=((Math.round(m)%1440)+1440)%1440; return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); };
+  // Form (VDOT): Anstieg im Jahr vor dem Plan, im Plan langsam weiter
+  const F10=addDays(PS,-29);   // Sonntag: Herbstlauf 10 km (Referenz des Plans)
+  const vdotAt=day=>{ const a=dd(HS,day), b=dd(HS,F10); return day<=F10 ? 36.4+4.9*Math.min(1,a/b) : 41.3+0.18*dd(F10,day)/7; };
+  const p10=day=>raceTime(vdotAt(day),10)/10;   // min/km
+  const tempAt=(day,h)=>{ const doy=dd(day.slice(0,4)+'-01-01',day); return 10.5+9.5*Math.sin(2*Math.PI*(doy-112)/365)+(h-12)*0.35+rr(-3,3); };
+  const HRMAXD=189;
+
+  /* --- Strecken: geschlossene Runden um einen fiktiven See --- */
+  const LAT0=52.395, LON0=13.045, mLat=1/111320, mLon=1/(111320*Math.cos(LAT0*Math.PI/180));
+  function loop(len, ph, ox, oy){ const P=[]; let L=0;
+    for(let i=0;i<=360;i++){ const t=i/360*2*Math.PI, r=1+0.16*Math.sin(3*t+ph)+0.07*Math.cos(5*t+ph*2);
+      const x=ox+r*Math.cos(t)*1.35, y=oy+r*Math.sin(t); if(P.length){ const q=P[P.length-1]; L+=Math.hypot(x-q[0],y-q[1]); } P.push([x,y,L]); }
+    const k=len/L; return {len, pts:P.map(p=>[p[0]*k,p[1]*k,p[2]*k])}; }
+  const ROUTES={park:loop(4300,0.4,0,0), see:loop(7600,1.9,0.25,-0.1), lang:loop(10900,3.1,-0.1,0.2)};
+  const posAt=(rt,m)=>{ const P=rt.pts, x=((m%rt.len)+rt.len)%rt.len; let lo=0, hi=P.length-1; while(hi-lo>1){ const mid=(lo+hi)>>1; if(P[mid][2]<x) lo=mid; else hi=mid; }
+    const a=P[lo], b=P[hi], f=b[2]>a[2]?(x-a[2])/(b[2]-a[2]):0; return [a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f]; };
+  const altAt=(rt,m)=>{ const u=((m%rt.len)+rt.len)%rt.len/rt.len*2*Math.PI; return 38+7*Math.sin(u+1)+3*Math.sin(3*u)+(rt===ROUTES.lang?6*Math.max(0,Math.sin(2*u-0.5)):0); };
+
+  /* --- Lauf simulieren: Abschnitte [{dist|time, pace, hr}] → Sekundenwerte → Zusammenfassung, Runden, km-Splits, Bestzeiten, Verlauf, Strecke --- */
+  function runSim(day, segs, o){
+    const tC=r1(tempAt(day,o.h)), heat=0.35*Math.max(0,tC-15), V=[], H=[], A=[];
+    let h=88+rr(0,8), dist=0, segEnd=[];
+    segs.forEach(sg=>{ const sp=1000/(sg.pace*60), n=sg.time?Math.round(sg.time):Math.round(sg.dist/sp);
+      for(let i=0;i<n;i++){ const v=sp*(1+0.035*(R()-.5)+(sg.wave?0.04*Math.sin(i/40):0)); dist+=v; const tgt=sg.hr+heat+(o.drift||4)*V.length/3600;
+        h+=(tgt-h)/(sg.hr>h?22:35)+(R()-.5)*0.8; V.push(v); H.push(h); A.push(altAt(o.rt,dist)); }
+      segEnd.push(V.length); });
+    const n=V.length, D=new Float64Array(n); let c=0; for(let i=0;i<n;i++){ c+=V[i]; D[i]=c; }
+    const cadOf=v=>Math.round(Math.max(150,Math.min(190,128+16.5*v))), powOf=(v,i)=>Math.round(74*v*1.04+(i>0?(A[i]-A[i-1])*74*9.81/4.5:0)*0.25);
+    // km-Splits und Bestzeiten
+    const kmSplits=[]; let prevT=0, k=1; for(let i=0;i<n;i++) if(D[i]>=k*1000){ kmSplits.push(i+1-prevT); prevT=i+1; k++; }
+    const best={}; BEST_DISTS.forEach(([bd])=>{ const m=bd*1000; if(D[n-1]<m) return; let j=0, bv=null; for(let i=0;i<n;i++){ while(j<i && D[i]-D[j+1]>=m) j++; if(D[i]-D[j]>=m){ const dt=i-j; if(bv==null||dt<bv) bv=dt; } } if(bv!=null) best[bd]=bv; });
+    // Runden: je km bzw. je Abschnitt (Intervalle)
+    const cuts=o.lapSeg?segEnd:kmSplits.map((x,i)=>kmSplits.slice(0,i+1).reduce((a,b)=>a+b,0)).concat(D[n-1]%1000>30?[n]:[]), laps=[]; let s0=0;
+    cuts.forEach(e=>{ if(e<=s0) return; const sl=(arr)=>arr.slice(s0,e); const hv=sl(H), vv=sl(V); let up=0, dn=0; for(let i=s0+1;i<e;i++){ const x=A[i]-A[i-1]; if(x>0) up+=x; else dn-=x; }
+      laps.push([Math.round(D[e-1]-(s0?D[s0-1]:0)), e-s0, Math.round(avg(hv)), cadOf(avg(vv)), Math.round(Math.max(...hv)), Math.round(avg(vv.map((v,i)=>powOf(v,s0+i)))), Math.round(up), Math.round(dn)]); s0=e; });
+    let up=0, dn=0; for(let i=1;i<n;i++){ const x=A[i]-A[i-1]; if(x>0) up+=x; else dn-=x; }
+    const vAvg=D[n-1]/n, cad=cadOf(vAvg), hrAvg=Math.round(avg(H));
+    const s={id:'demo-'+day+'-'+(o.tag||'lauf'), date:day, start:at(day,o.h), type:'Lauf', sport:1, subSport:0,
+      durationMin:r1(n/60), elapsedMin:r1(n/60+(o.pause||0)), movingMin:r1(n/60), distanceKm:Math.round(D[n-1]/10)/100,
+      avgHr:hrAvg, maxHr:Math.round(Math.max(...H)+1), minHr:Math.round(Math.min(...H.slice(30))), ascentM:Math.round(up), descentM:Math.round(dn),
+      calories:Math.round(D[n-1]/1000*74*1.02), cadence:cad, maxCadence:cad+ri(8,16), avgSpeedKmh:r1(vAvg*3.6*10)/10, maxSpeedKmh:r1(Math.max(...V)*3.6*1.05),
+      avgPower:Math.round(74*vAvg*1.04), maxPower:Math.round(74*Math.max(...V)*1.3), tempC:Math.round(tC), maxTempC:Math.round(tC+2),
+      stepLenM:Math.round(vAvg/(cad/60)*100)/100, gctMs:Math.round(300-24*vAvg), vertOscMm:r1(93-5*vAvg), vertRatio:r1((93-5*vAvg)/(vAvg/(cad/60)*10)), gctBalance:r1(49.6+rr(-0.6,0.6)),
+      effortPace:r1(1000/vAvg/60*100)/100, rpe:o.rpe??null, source:'Demo-Uhr', device:'Demo-Uhr', note:o.note||'', laps, kmSplits, best:Object.keys(best).length?best:null};
+    X.weather[s.id]={mittel:{t:s.tempC, td:Math.round(s.tempC-rr(3,9)), wind:ri(4,22), regen:R()<0.15?r1(rr(0.2,3)):0}};
+    if(o.detail){
+      const step=Math.max(5,Math.ceil(n/400/5)*5), m=Math.ceil(n/step), tr={step}, ch={hr:[],spd:[],alt:[],cad:[],pow:[],vo:[],gct:[],vr:[],sl:[],d:[]};
+      for(let b=0;b<m;b++){ const a=b*step, e=Math.min(n,a+step), vv=V.slice(a,e), v=avg(vv), cd=cadOf(v);
+        ch.hr.push(Math.round(avg(H.slice(a,e)))); ch.spd.push(Math.round(v*100)); ch.alt.push(r1(avg(A.slice(a,e)))); ch.cad.push(cd); ch.pow.push(Math.round(avg(vv.map((x,i)=>powOf(x,a+i)))));
+        ch.vo.push(r1(93-5*v)); ch.gct.push(Math.round(300-24*v)); ch.vr.push(r1((93-5*v)/(v/(cd/60)*10))); ch.sl.push(Math.round(v/(cd/60)*100)); ch.d.push(Math.round(D[e-1])); }
+      Object.assign(tr,ch); s.trace=tr;
+      const kk=Math.ceil(n/500), rt=[]; for(let i=0;i<n;i+=kk){ const p=posAt(o.rt,D[i]); rt.push([Math.round((LAT0+p[1]*mLat)*1e5)/1e5, Math.round((LON0+p[0]*mLon)*1e5)/1e5, i]); }
+      const pl=posAt(o.rt,D[n-1]); rt.push([Math.round((LAT0+pl[1]*mLat)*1e5)/1e5, Math.round((LON0+pl[0]*mLon)*1e5)/1e5, n-1]); s.route=rt;
+    }
+    return s;
+  }
+  // Bausteine nach Trainingsart (p = 10-km-Tempo in min/km)
+  const easyP=p=>p*1.29, longP=p=>p*1.31;
+  const WU=p=>({dist:2000, pace:easyP(p), hr:138}), CD=p=>({dist:1500, pace:easyP(p)*1.03, hr:140});
+  function segsFor(kind, km, p, extra){
+    extra=extra||{};
+    if(kind==='easy') return [{dist:km*1000, pace:easyP(p), hr:141, wave:true}].concat(extra.strides?[].concat(...Array.from({length:6},()=>[{time:20, pace:p*0.9, hr:150},{time:60, pace:easyP(p)*1.2, hr:142}])):[]);
+    if(kind==='long'){ const f=extra.finish||0; return [{dist:(km-f)*1000, pace:longP(p), hr:144, wave:true}].concat(f?[{dist:f*1000, pace:p*1.05, hr:164}]:[]); }
+    if(kind==='race') return [{dist:km*1000*0.35, pace:extra.pace*1.005, hr:170},{dist:km*1000*0.45, pace:extra.pace*1.0, hr:176},{dist:km*1000*0.2, pace:extra.pace*0.985, hr:182}];
+    const main=[];
+    if(kind==='intervals'){ const reps=extra.reps||5, m=extra.m||1000; for(let i=0;i<reps;i++){ main.push({dist:m, pace:p*0.95, hr:173}); if(i<reps-1) main.push({time:150, pace:easyP(p)*1.25, hr:150}); } }
+    else if(kind==='fartlek'){ for(let i=0;i<8;i++){ main.push({time:60, pace:p*0.97, hr:166}); main.push({time:90, pace:easyP(p)*1.1, hr:148}); } }
+    else if(kind==='hills'){ for(let i=0;i<8;i++){ main.push({time:45, pace:p*1.12, hr:170}); main.push({time:90, pace:easyP(p)*1.3, hr:145}); } }
+    else if(kind==='threshold'){ const reps=extra.reps||3; for(let i=0;i<reps;i++){ main.push({time:(extra.min||8)*60, pace:p*1.04, hr:167}); if(i<reps-1) main.push({time:120, pace:easyP(p)*1.15, hr:150}); } }
+    else main.push({time:(extra.min||20)*60, pace:p*1.04, hr:166});   // tempo
+    const used=2000+1500+main.reduce((a,sg)=>a+(sg.dist||sg.time*1000/(sg.pace*60)),0), fill=Math.max(0,km*1000-used);
+    return [{...WU(p), dist:2000+fill}].concat(main,[CD(p)]);
+  }
+  const KR=n=>Math.max(0,FIT_EX_CAT.indexOf(n));
+  function strength(day, tag, h, mode){
+    const B=mode==='B', ex=B?[['Klimmzug',5],['Hüftschwung',15],['Rudern',10],['Ausfallschritt',10],['Liegestütz',8],['Beinheben',10]]:[['Kniebeuge',10],['Ausfallschritt',9],['Liegestütz',12],['Kreuzheben',8],['Schulterdrücken',8],['Wadenheben',14]];
+    const sets=[]; ex.forEach(([e,reps])=>{ for(let i=0;i<3;i++) sets.push([ri(30,55), reps+ri(-1,1), KR(e)]); });
+    return {id:'demo-'+day+'-'+tag, date:day, start:at(day,h), type:'Kraft', sport:10, subSport:20, durationMin:ri(40,52), elapsedMin:null, distanceKm:null, avgHr:ri(104,118), maxHr:ri(140,152),
+      calories:ri(260,340), rpe:R()<0.85?ri(6,8):null, source:'Demo-Uhr', device:'Demo-Uhr', note:'', sets};
+  }
+  const other=(day,type,tag,h,o)=>({id:'demo-'+day+'-'+tag, date:day, start:at(day,h), type, durationMin:o.dur, distanceKm:o.km??null, avgHr:o.hr??null, maxHr:o.hr?o.hr+ri(15,30):null,
+    ascentM:o.asc??null, calories:o.kcal??null, rpe:o.rpe??null, source:'Demo-Uhr', device:'Demo-Uhr', note:o.note||'', sport:o.sport??null});
+
+  /* --- Kalender: Erkältung, Urlaub, Wettkämpfe vor dem Plan --- */
+  const SICK0=addDays(PS,-7*14+1), VAC0=addDays(PS,-7*10-2), sickLv=day=>{ const i=dd(SICK0,day); return i<0||i>5?'':i<2?'stark':'leicht'; };
+  const onVac=day=>day>=VAC0&&day<=addDays(VAC0,8);
+  const RACES=[
+    {date:addDays(PS,-7*29+6), km:5, title:'Frühlingslauf 5 km', loc:'Seestadt, Stadtpark', vd:-0.6},
+    {date:addDays(PS,-7*20+6), km:10, title:'Sommernachtslauf 10 km', loc:'Seestadt, Hafen', vd:-0.3, h:20.5},
+    {date:F10, km:10, title:'Herbstlauf Seestadt 10 km', loc:'Seestadt, Uferpromenade', vd:0}];
+  const raceOn=new Map(RACES.map(r=>[r.date,r]));
+
+  /* --- Verlauf vor dem Plan: 3–4 Läufe, 2× Kraft, Core, im Sommer Rad --- */
+  const S=d.sessions;
+  dayRange(HS, addDays(PS,-1)).forEach(day=>{
+    const wd=wdOf(day), wk=Math.floor(dd(HS,day)/7), p=p10(day), deload=wk%4===3, f=(deload?0.75:1)*(1+Math.min(0.35,wk*0.008));
+    if(sickLv(day) || (dd(SICK0,day)>=6&&dd(SICK0,day)<9 && wd!==5)) return;
+    if(onVac(day)){ const i=dd(VAC0,day);
+      if(i===1||i===4||i===7) S.push(other(day,'Wandern','wandern',9.5,{dur:ri(240,330), km:r1(rr(12,19)), hr:ri(98,112), asc:ri(550,1100), kcal:ri(900,1400), rpe:5, sport:17, note:i===4?'Gipfeltag':''}));
+      if(i===2||i===6) S.push(runSim(day, segsFor('easy',8,p), {h:7.5, rt:ROUTES.see, rpe:3, tag:'lauf', note:'Urlaubslauf', detail:false}));
+      if(i===3) S.push(other(day,'Schwimmen','schwimmen',16,{dur:38, km:1.4, hr:122, kcal:380, rpe:4, sport:5}));
+      return; }
+    const race=raceOn.get(day);
+    if(race){ const v=vdotAt(day)+race.vd, tot=raceTime(v,race.km), s=runSim(day, segsFor('race',race.km,p,{pace:tot/race.km}), {h:race.h||10, rt:race.km>5?ROUTES.lang:ROUTES.park, rpe:9, tag:'wk', detail:true, drift:2});
+      s.official={name:race.title, distKm:race.km}; s.note=race.km===10&&day===F10?'Neue Bestzeit! Zweite Hälfte schneller':'Offizieller Lauf'; s.gearId=day>=addDays(PS,-7*20)?'demo-g3':null; if(s.gearId==null) delete s.gearId; S.push(s); return; }
+    if(raceOn.has(addDays(day,1))){ if(wd!==5) return; S.push(runSim(day, segsFor('easy',4,p,{strides:true}), {h:17.5, rt:ROUTES.park, rpe:3, tag:'lauf', note:'Vorbelastung'})); return; }
+    if(raceOn.has(addDays(day,-1))) return;
+    if(wd===1) S.push(runSim(day, segsFor('easy',r1(7*f),p), {h:18.5, rt:ROUTES.park, rpe:R()<0.8?ri(3,4):null, tag:'lauf', detail:day>=addDays(T,-182)}));
+    if(wd===3){ const q=['intervals','tempo','fartlek','threshold'][wk%4]; S.push(runSim(day, segsFor(deload?'easy':q, r1(8.5*f), p, {reps:5, min:20}), {h:19.25, rt:ROUTES.park, rpe:deload?3:ri(7,8), tag:'lauf', lapSeg:!deload&&q!=='tempo', detail:day>=addDays(T,-182)})); }
+    if(wd===5 && wk%2===0) S.push(runSim(day, segsFor('easy',r1(6*f),p), {h:9, rt:ROUTES.see, rpe:null, tag:'lauf', detail:day>=addDays(T,-182)}));
+    if(wd===6){ const km=Math.min(18,r1((11+wk*0.17)*(deload?0.75:1))); const s=runSim(day, segsFor('long',km,p,{finish:wk%3===2?2:0}), {h:9, rt:ROUTES.lang, rpe:ri(5,6), tag:'lauf', drift:6, detail:day>=addDays(T,-182)});
+      if(s.durationMin>=90) s.fuel={carbsG:ri(30,50), what:['gel'], fluidMl:ri(400,600), stomach:ri(4,5), note:''}; S.push(s); }
+    if(wd===0||wd===4) S.push(strength(day,'kraft',wd===0?18.5:7, wd===0?'A':'B'));
+    if(wd===2 && R()<0.7) S.push(other(day,'Core','core',7,{dur:ri(15,22), hr:ri(95,108), kcal:ri(80,120), rpe:4}));
+    if(wd===5 && wk%2===1 && R()<0.6) S.push(other(day,'Mobility','mobility',20,{dur:ri(20,30), rpe:2}));
+    const doy=dd(day.slice(0,4)+'-01-01',day);
+    if(doy>110&&doy<270 && (wd===2||wd===4) && R()<0.55) S.push(other(day,'Rad','rad',7.8,{dur:ri(28,36), km:r1(rr(10.5,12.5)), hr:ri(112,124), asc:ri(40,80), kcal:ri(250,320), rpe:2, sport:2, note:'Arbeitsweg'}));
+    if(doy>130&&doy<250 && wd===5 && wk%3===0) S.push(other(day,'Rad','rad',10,{dur:ri(95,140), km:r1(rr(38,55)), hr:ri(124,136), asc:ri(250,520), kcal:ri(900,1300), rpe:5, sport:2}));
   });
+
+  /* --- Coach-Plan wie im Reiter „Plan“ erzeugen (mit den Demo-Daten als Grundlage) --- */
+  const ev={id:DEMO_EV_HM, title:'Seestadt-Halbmarathon', date:RACE, time:'09:30', durationMin:null, type:'Wettkampf', distKm:21.0975, goal:'1:45:00',
+    location:'Seestadt, Uferpromenade', alarm:'P1D', note:'Mein erster Halbmarathon – Ziel-Event des Trainingsplans', source:'manuell'};
+  const ref=S.find(s=>s.date===F10&&s.official), wk4=sum(S.filter(s=>s.type==='Lauf'&&s.date>=addDays(PS,-28)&&s.date<PS).map(s=>s.distanceKm))/4;
+  const keep=db; let plan=null; db=d; ZP=null; ZC=null; HRMAX=null;
+  try{ plan=generatePlan({title:ev.title, raceDate:RACE, distKm:21.0975, refVdot:vdotOf(10,ref.durationMin), goalMin:105, weeklyKm:Math.round(wk4), runs:4, strength:2, longDay:6,
+    start:PS, eventId:ev.id, ref:{km:10, min:ref.durationMin}, id:'demo-plan', hrModel:'lthr'}); }
+  catch(e){ console.warn('Demo-Plan:', e.message); }
+  finally{ db=keep; ZP=null; ZC=null; HRMAX=null; }
+  if(plan){ plan.created=at(addDays(PS,-3),20.5); d.plans=[plan]; d.activePlanId=plan.id; }
+
+  /* --- Plan-Wochen 1 bis gestern: Einheiten nach Plan, mit Abweichungen und Bestätigungen --- */
+  const pd=(w,k)=>plan&&(plan.days.find(x=>x.week===w&&x.kind===k)||{}).date;
+  const SKIP=pd(3,'hard')||addDays(PS,7*2+3), PART=pd(5,'long')||addDays(PS,7*4+6), dayLog={};
+  if(plan) plan.days.filter(x=>x.date<T).forEach(x=>{
+    const day=x.date, p=p10(day), wt=x.wtype||'', h=wdOf(day)>=5?9:wdOf(day)===3?19.25:18.5;
+    if(day===SKIP){ dayLog[day]={status:'skipped', at:at(day,21)}; return; }
+    let did=false;
+    if(RUN_KINDS.includes(x.kind) && x.km){
+      let km=x.km, kind=x.kind==='long'?'long':x.kind==='hard'?({intervals:'intervals',threshold:'threshold',fartlek:'fartlek',hills:'hills',tempo:'tempo',racepace:'tempo',mpace:'tempo'}[wt]||'tempo'):'easy', note='';
+      if(day===PART){ km=r1(km*0.72); note='Achillessehne rechts gespürt, nach '+num(km,0)+' km abgebrochen'; }
+      const s=runSim(day, segsFor(kind, km, p, {finish:/zügig|Endbeschleunigung/.test(x.detail||'')?2:0, strides:/Steigerungen/.test(x.detail||''), reps:4, min:8}),
+        {h, rt:kind==='long'?ROUTES.lang:wdOf(day)%2?ROUTES.see:ROUTES.park, rpe:kind==='easy'?(R()<0.8?ri(3,4):null):kind==='long'?ri(5,6):ri(7,8), tag:'lauf', detail:true, lapSeg:['intervals','threshold','fartlek','hills'].includes(kind), note, drift:kind==='long'?6:4});
+      if(s.durationMin>=90) s.fuel={carbsG:ri(40,60), what:['gel','getraenk'], fluidMl:ri(500,750), stomach:ri(3,5), note:'Gel nach 50 min getestet'};
+      S.push(s); did=true;
+    }
+    if(x.kind==='strength' || x.extraW){ const s=strength(day,'kraft', x.extraW?h+1.2:(wdOf(day)>=5?10:7), /B/.test(x.extraW||x.wtype||'')?'B':'A'); if(x.extraW) s.start=at(day,h+1.3); S.push(s); did=true; }
+    if(did) dayLog[day]={status:day===PART?'partial':'done', at:at(day,h+2)};
+  });
+  // jüngste Einheit noch unbestätigt → Karte „Aktivität erkannt – bitte bestätigen“
+  const lastDone=Object.keys(dayLog).filter(k=>dayLog[k].status==='done').sort().pop(); if(lastDone && dd(lastDone,T)<=2) delete dayLog[lastDone];
+  d.dayLog=dayLog;
+  // Pendeln mit dem Rad gibt es im Winter nicht, aber ein Spaziergang am Wochenende
+  dayRange(PS, addDays(T,-1)).forEach(day=>{ if(wdOf(day)===5 && R()<0.5) S.push(other(day,'Gehen','gehen',15,{dur:ri(50,80), km:r1(rr(4,6.5)), hr:ri(88,98), kcal:ri(200,300), sport:11})); });
+
+  /* --- Schuhe --- */
+  const G2=addDays(PS,-7*16);
+  d.gear=[{id:'demo-g1', name:'Alter Trainingsschuh', since:HS, retired:addDays(G2,-1), startKm:310, limitKm:700, isDefault:true, note:'nach 700 km ausgemustert'},
+    {id:'demo-g2', name:'Daily Trainer', since:G2, retired:null, startKm:180, limitKm:700, isDefault:true, note:'für alle lockeren und langen Läufe'},
+    {id:'demo-g3', name:'Wettkampfschuh (Carbon)', since:addDays(PS,-7*21), retired:null, startKm:0, limitKm:500, isDefault:false, note:'nur Wettkämpfe und Tempo'}];
+  S.filter(s=>s.type==='Lauf'&&s.date>=PS&&s.laps&&s.laps.length>8&&s.avgHr>=160).forEach(s=>{ s.gearId='demo-g3'; });
+
+  /* --- Tagesprotokoll (Koffein, Alkohol, Essen) der letzten 10 Wochen --- */
+  const LL=addDays(T,-70), alcEve=new Set();
+  dayRange(LL, addDays(T,-1)).forEach(day=>{
+    const wd=wdOf(day), caf=[{t:hhmmOf(ri(405,450)), kind:'cappu', mg:65}];
+    if(R()<0.75) caf.push({t:hhmmOf(ri(600,660)), kind:'espresso', mg:65});
+    if(R()<0.35) caf.push({t:hhmmOf(ri(870,960)), kind:R()<0.5?'filter':'tee', mg:R()<0.5?95:45});
+    const alc=[]; if((wd===4||wd===5) && R()<0.55){ alc.push({t:hhmmOf(ri(1190,1260)), kind:wd===5?'wein':'bier', g:wd===5?19:20}); if(R()<0.4) alc.push({t:hhmmOf(ri(1270,1340)), kind:wd===5?'wein':'bier', g:wd===5?19:20}); alcEve.add(day); }
+    const food=[{t:hhmmOf(ri(415,470)), kind:'fruehstueck', size:'m'},{t:hhmmOf(ri(730,790)), kind:'mittag', size:'m'},{t:hhmmOf(ri(1110,1250)), kind:'abend', size:R()<0.3?'l':'m'}];
+    if(R()<0.4) food.push({t:hhmmOf(ri(930,980)), kind:'snack', size:'s'});
+    const tags=[]; if(day===addDays(SKIP,-1)||day===SKIP) tags.push('arbeitsstress'); if(S.some(s=>s.date===day&&s.type==='Lauf'&&s.start&&new Date(s.start).getHours()>=19)) tags.push('spaetTraining'); if(R()<0.08) tags.push('krankUmfeld'); if(wdOf(day)<5 && R()<0.1 && !tags.includes('arbeitsstress')) tags.push('arbeitsstress');
+    d.lifelog[day]={beerL:0, mealMin:null, caffeine:caf, alcohol:alc, food:food.sort((a,b)=>a.t<b.t?-1:1), sleepT:null, tags, at:at(day,22)};
+  });
+
+  /* --- Morgens: Schlaf (Uhr), Check-in, Befinden; Last des Vortags, Alkohol und Erkältung wirken auf HRV und Ruhepuls --- */
+  const loadOn=new Map(); S.forEach(s=>{ const x=s.type==='Lauf'?(s.avgHr>=158?1:s.durationMin>=85?0.8:0.35):s.type==='Kraft'?0.3:s.type==='Wandern'?0.5:0.1; loadOn.set(s.date,(loadOn.get(s.date)||0)+x); });
+  const painDays={}; [[F10,'waden','b','muskelkater',[3,2,1]],[PART,'achilles','r','sehne',[3,3,2,2,1,1,1]],[addDays(PS,7*3+4),'hamstrings','l','muskelkater',[2,1]],[addDays(T,-2),'ruecken_unten','m','verspannung',[2,1]]].forEach(([d0,region,side,kind,L])=>
+    L.forEach((lv,i)=>{ const day=addDays(d0,i+1); (painDays[day]=painDays[day]||[]).push({region, side, level:lv, kind, note:i===0&&region==='achilles'?'morgens steif, nach dem Einlaufen besser':''}); }));
+  let fat=0, wt=76.8;
+  dayRange(HS,T).forEach((day,i)=>{
+    const y=addDays(day,-1), sl=sickLv(day), sk=sl==='stark'?1:sl==='leicht'?0.55:dd(SICK0,day)>=6&&dd(SICK0,day)<10?0.25:0, alc=alcEve.has(y)?1:0, wd=wdOf(day);
+    fat=fat*0.55+(loadOn.get(y)||0); const tired=Math.min(1,Math.max(0,fat-0.9)), stress=(day===SKIP||day===addDays(SKIP,1))?1:0;
+    const base=52+5.5*Math.min(1,i/420), on=(wd>=5?23.6:22.9)+rr(-0.4,0.5)+alc*0.5+(onVac(day)?-0.3:0), wake=(wd>=5||onVac(day)?7.6:6.4)+rr(-0.3,0.3), awake=rr(0.15,0.45);
+    const sleepH=r1(wake+24-on-awake-sk*0.3), hrv=Math.round(base-6*tired-8*alc-13*sk-4*stress+rr(-4.5,4.5)), rhr=Math.round(52.5-1.8*Math.min(1,i/420)+2.5*tired+3*alc+6*sk+rr(-1.5,1.5));
+    wt+=(74.6-wt)*0.006+rr(-0.25,0.25);
+    const c={date:day, sleepQ:cl(4.1-1.2*alc-1.5*sk-0.8*stress+rr(-0.9,0.9)), energy:cl(4-1.2*tired-2*sk-0.6*alc+rr(-0.9,0.9)), soreness:cl(4-1.6*tired-0.8*sk+rr(-0.9,0.9)),
+      stressFeel:cl(3.7-1.8*stress-0.4*sk+rr(-0.9,0.9)), mood:cl(4-1.2*sk-0.5*tired+rr(-0.8,0.8)), motivation:cl(4.2-1.5*sk-0.6*tired+(dd(PS,day)>=0&&dd(PS,day)<14?0.6:0)+rr(-0.8,0.8)),
+      sleepH, hrv, rhr, corosStress:Math.round(24+10*tired+14*sk+12*stress+rr(0,9)), weightKg:R()<0.6||day===T?r1(wt):null, sick:sl, note:''};
+    if(c.weightKg==null) delete c.weightKg;
+    if(day===SICK0) c.note='Halsschmerzen, leichtes Fieber – kein Training';
+    if(day===F10) c.note='Wettkampftag, gut geschlafen';
+    if(day===addDays(PART,1)) c.note='Achillessehne rechts morgens steif';
+    if(day>=addDays(T,-45)) c.pain=painDays[day]||[];   // leere Liste = „beschwerdefrei“ eingetragen
+    else if(painDays[day]) c.pain=painDays[day];
+    d.checkins.push(c);
+    // Uhr: Schlaffenster, Schlafwerte, Schritte, Stress (sonst aus coros-gesundheit.json)
+    if(dd(day,T)<=150){ const st=at(y,on), en=at(day,wake), loc=x=>{ const z=new Date(x); return iso(z)+'T'+String(z.getHours()).padStart(2,'0')+':'+String(z.getMinutes()).padStart(2,'0')+':00'; };
+      const runKm=sum(S.filter(s=>s.date===day&&['Lauf','Gehen','Wandern'].includes(s.type)).map(s=>s.distanceKm||0));
+      X.health[day]={schlafFenster:[loc(st),loc(en)], schlafMin:Math.round(sleepH*60), schlafScore:Math.round(Math.max(45,Math.min(96,78+4*(sleepH-7)-10*alc-12*sk+rr(-5,5)))),
+        tiefAnteil:Math.round(rr(14,22)-3*alc), remAnteil:Math.round(rr(18,25)), schritte:Math.round((wd>=5?rr(7000,12500):rr(5200,9800))+runKm*1350*(sk?0.2:1)*(day===T?0.25:1)),
+        arbeitsStressAvg:wd>=5?null:Math.round(rr(28,42)+18*stress), stressAvg:Math.round(c.corosStress)};
+      if(X.health[day].arbeitsStressAvg==null) delete X.health[day].arbeitsStressAvg; }
+  });
+
+  /* --- Events --- */
+  const E=d.events, evx=(id,o)=>E.push({id:'demo-ev-'+id, time:null, durationMin:null, distKm:null, goal:null, location:'', alarm:'none', note:'', source:'manuell', ...o});
+  E.push(ev);
+  RACES.forEach((r,i)=>evx('wk'+i,{title:r.title, date:r.date, time:r.h?'20:30':'10:00', type:'Wettkampf', distKm:r.km, location:r.loc}));
+  const TEST=addDays(PS,7*13+5);
+  evx('test',{title:'Winterlauf 10 km (Formtest)', date:TEST, time:'11:00', type:'Wettkampf', distKm:10, goal:'0:48:30', location:'Seestadt, Stadtpark', alarm:'P1D', note:'Formtest im Plan, kein Rennen am Limit. HF ≤ 178'});
+  evx('krank',{title:'Erkältung', date:SICK0, type:'Krank', note:'eine Woche Trainingspause'});
+  evx('urlaub',{title:'Bergurlaub', date:VAC0, type:'Urlaub/Reise', location:'Alpen', note:'9 Tage, Wandern statt Laufen'});
+  evx('physio',{title:'Physiotherapie Achillessehne', date:addDays(T,2), time:'17:30', durationMin:45, type:'Termin', location:'Praxis am Markt', alarm:'PT2H'});
+  evx('bahn',{title:'Lauftreff: Bahntraining', date:addDays(T,wdOf(T)<3?3-wdOf(T):10-wdOf(T)), time:'18:30', durationMin:75, type:'Training', location:'Stadion Seestadt', alarm:'PT1H'});
+  evx('feiertage',{title:'Feiertage bei der Familie', date:addDays(T,24), type:'Urlaub/Reise', location:'Bergdorf', note:'Laufschuhe einpacken'});
+  E.sort((a,b)=>a.date<b.date?-1:1);
+
+  /* --- Ziele --- */
+  const Y=T.slice(0,4), mon=T.slice(0,7), monEnd=iso(new Date(Number(Y),Number(mon.slice(5)),0,12)), yKm=sum(S.filter(s=>s.type==='Lauf'&&s.date.slice(0,4)===Y).map(s=>s.distanceKm));
+  const yFrac=(dd(Y+'-01-01',T))/365, planKm=plan?Math.round(sum(plan.days.filter(x=>x.km&&RUN_KINDS.includes(x.kind)).map(x=>x.km))):600, monKm=plan?Math.round(sum(plan.days.filter(x=>x.date.slice(0,7)===mon&&x.km&&RUN_KINDS.includes(x.kind)).map(x=>x.km))/10)*10:120;
+  const pastM=addDays(F10,-20).slice(0,7), pastEnd=iso(new Date(Number(pastM.slice(0,4)),Number(pastM.slice(5)),0,12));
+  const gl=(id,o)=>d.goals.push({id:'demo-ziel-'+id, created:addDays(PS,-3), paused:false, title:'', sport:'alle', main:false, ...o});
+  gl('block',{title:'HM-Block: alle Plan-Kilometer', kind:'km', sport:'Lauf', target:planKm, period:'range', from:PS, to:RACE, main:true});
+  gl('jahr',{kind:'km', sport:'Lauf', target:Math.max(500,Math.floor(yKm/Math.max(0.3,yFrac)*0.97/50)*50), period:'year', from:Y+'-01-01', to:Y+'-12-31'});
+  gl('monat',{kind:'km', sport:'Lauf', target:Math.max(60,monKm), period:'month', from:mon+'-01', to:monEnd});
+  gl('kraft',{title:'Krafttraining im HM-Block', kind:'n', sport:'Kraft', target:44, period:'range', from:PS, to:RACE});
+  gl('schritte',{kind:'stepDay', target:8000, period:'month', from:mon+'-01', to:monEnd});
+  gl('wk',{kind:'offN', target:3, period:'year', from:(Number(Y)+1)+'-01-01', to:(Number(Y)+1)+'-12-31'});
+  gl('sommer',{title:'Sommer-Monat', kind:'km', sport:'Lauf', target:100, period:'month', from:pastM+'-01', to:pastEnd});
+
+  S.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.start||'')<(b.start||'')?-1:1);
+  // Uhr-, Wetter- und Streckendaten für demoExtrasOn()
+  X.T=T; X.race=ev; X.R=R;
+  demoExtra=X;
   return d;
+}
+/* Daten, die sonst aus dem Datenordner kommen (COROS-Gesundheit/-Leistung, Wetter, Strecke), für die Demo setzen bzw. wieder entfernen */
+function demoExtrasOn(){
+  const X=demoExtra; if(!X) return;
+  const T=X.T, ev=X.race, R=X.R, rr=(a,b)=>a+(b-a)*R();
+  corosHealth={abgerufen:T+'T07:30:00', demo:true, tage:X.health};
+  // Trainingsstatus und Leistungsdaten wie aus /coros-abgleich: Belastung aus der Rechnung des Dashboards, auf die COROS-Skala gerundet
+  corosPerf=null; TS_CACHE=null; ZP=null; ZC=null;
+  const C=tsCalc(), tage={};
+  if(C) dayRange(addDays(T,-34),T).forEach((day,i)=>{ const c=C.day[day]; if(!c) return; const FM=fitnessModel(21.0975), v=FM?FM.vdot:42;
+    const q=c.lang>0?Math.round(c.kurz/c.lang*100)/100:null;
+    tage[day]={vo2max:Math.round(v+4.6+i*0.02), laufNiveau:Math.round((v*1.45+rr(-0.4,0.4))*10)/10, schwellenPaceS:Math.round(raceTime(v,10)/10*60*1.035), schwellenHf:172,
+      prognoseS:{'5k':Math.round(raceTime(v+0.4,5)*60), '10k':Math.round(raceTime(v+0.4,10)*60), hm:Math.round(raceTime(v+0.4,21.0975)*60), m:Math.round(raceTime(v+0.2,42.195)*60)},
+      kurzLast:Math.round(c.kurz), langLast:Math.round(c.lang), lastQuote:q, lastKommentar:q==null?'':q>=1.5?'Excessive':q>=1?'Optimized':q>=0.8?'Maintaining':q>=0.5?'Resuming':'Decreasing'}; });
+  corosPerf={abgerufen:T+'T07:30:00', demo:true, tage}; TS_CACHE=null;
+  // Wetter: je Aktivität (E11) und Klimamittel am Wettkampfort (E12)
+  const klima={titel:ev.title, datum:ev.date, stunden:'09–12 Uhr', tage:'±10 Tage um den '+dmy(ev.date).slice(0,6), ortQuelle:'Streckenstart (Demo)', jahre:[1996,2025], n:930,
+    mittel:{t:11, td:4, wind:14}, t10:6, t90:17, td90:9, regenAnteil:12, rose:{N:7, NO:9, O:11, SO:8, S:8, SW:19, W:27, NW:11}};
+  wetterData={abgerufen:T, demo:true, aktivitaeten:X.weather, klima, wettkampf:{[ev.id]:{datum:ev.date, zeit:ev.time, stunden:'09–12 Uhr', klima}}};
+  // Strecke des Halbmarathons: am See entlang, Brücke bei km 8 und 15, Wende bei km 10,5
+  const P=[], LAT0=52.39, LON0=13.04, N=420, L=21097.5; let up=0, dn=0, prev=null;
+  for(let i=0;i<=N;i++){ const m=i/N*L, u=m<=L/2?m/(L/2):(L-m)/(L/2), side=m<=L/2?1:-1;
+    const x=u*7800, y=side*120+900*Math.sin(u*Math.PI*1.6)+250*Math.sin(u*Math.PI*5);
+    const brid=(c,w,hgt)=>hgt*Math.exp(-(((m-c)/w)**2)), ele=34+4*Math.sin(m/1800)+brid(8100,260,15)+brid(15200,300,17)+brid(19300,200,6);
+    if(prev!=null){ const z=ele-prev; if(z>0) up+=z; else dn-=z; } prev=ele;
+    P.push([Math.round((LAT0+y/111320)*1e5)/1e5, Math.round((LON0+x/(111320*Math.cos(LAT0*Math.PI/180)))*1e5)/1e5, Math.round(ele*10)/10, Math.round(m)]); }
+  const el=P.map(p=>p[2]);
+  streckenData={[ev.id]:{event:ev.id, demo:true, laengeM:L, offiziell:true, punkte:P, anstiegM:Math.round(up), abstiegM:Math.round(dn), minM:Math.min(...el), maxM:Math.max(...el),
+    verpflegungKm:[5,10,15,18.5], achtungKm:[{km:3.2, txt:'Kopfsteinpflaster'},{km:8.1, txt:'Brücke, kurz steil'},{km:10.5, txt:'Wendepunkt'},{km:15.2, txt:'Brücke, kurz steil'}],
+    bergauf:[{vonM:7800, bisM:8200, proz:3.6},{vonM:14900, bisM:15300, proz:4.1}], bergab:[{vonM:8200, bisM:8600, proz:-3.4},{vonM:15300, bisM:15700, proz:-3.9}],
+    hinweis:'Fiktive Demo-Strecke: flach am See entlang, zwei kurze Brückenanstiege, Wende bei km 10,5.'}};
+  ZC=null; TS_CACHE=null; ZP=null;
+}
+function demoExtrasOff(){
+  if(corosHealth&&corosHealth.demo) corosHealth=null;
+  if(corosPerf&&corosPerf.demo) corosPerf=null;
+  if(wetterData&&wetterData.demo) wetterData=null;
+  if(Object.values(streckenData||{}).some(s=>s&&s.demo)) streckenData={};
+  demoExtra=null; ZC=null; TS_CACHE=null; ZP=null;
 }
 
 /* ---------- Kennzahlen ---------- */
@@ -6171,7 +6442,7 @@ $('#fileJson').addEventListener('change',async e=>{
   const f=e.target.files[0]; e.target.value=''; if(!f) return;
   try{ const d=normalize(JSON.parse(await f.text()));
     if(!confirm('Importieren ersetzt die aktuellen Daten ('+db.sessions.length+' Einheiten, '+db.checkins.length+' Check-ins) durch die Datei ('+d.sessions.length+' Einheiten, '+d.checkins.length+' Check-ins). Fortfahren?')) return;
-    db=d; demo=false; $('#demoBanner').hidden=true; await persist(); renderAll();
+    db=d; demo=false; demoExtrasOff(); $('#demoBanner').hidden=true; await persist(); renderAll();
   }catch(err){ alert('Datei konnte nicht gelesen werden: '+err.message); }
 });
 $('#btnCsv').addEventListener('click',()=>{
@@ -6179,7 +6450,7 @@ $('#btnCsv').addEventListener('click',()=>{
     'ascentM','descentM','cadence','maxCadence','cycles','stepLenM','gctMs','vertOscMm','vertRatio','avgPower','maxPower','calories','tempC','rpe','device','source','note']), 'text/csv');
   setTimeout(()=>download('sportcoach-checkins-'+today()+'.csv', toCsv(db.checkins.map(c=>({...c, sleepH:ckv(c,'sleepH'), sleepStart:ckv(c,'sleepStart'), sleepEnd:ckv(c,'sleepEnd'), sleepHUhr:c.sleepH, sleepStartUhr:c.sleepStart, sleepEndUhr:c.sleepEnd})),['date',...WELL.map(w=>w.key),'sleepH','sleepStart','sleepEnd','sleepHUhr','sleepStartUhr','sleepEndUhr','hrv','rhr','corosStress','weightKg','sick','note']), 'text/csv'),400);
 });
-$('#demoClear').addEventListener('click',()=>{ db=loadCache()||emptyDb(); demo=false; $('#demoBanner').hidden=true; renderAll(); });
+$('#demoClear').addEventListener('click',()=>{ db=loadCache()||emptyDb(); demo=false; demoExtrasOff(); $('#demoBanner').hidden=true; renderAll(); });
 let rt; window.addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(renderAllStable,150); });
 
 /* ======================================================================
@@ -7544,7 +7815,7 @@ document.addEventListener('click',e=>{
   buildForms();
   const cached=loadCache();
   if(cached && (cached.sessions.length||cached.checkins.length)) db=cached;
-  else { db=makeDemo(); demo=true; $('#demoBanner').hidden=false; }
+  else { db=makeDemo(); demo=true; demoExtrasOn(); $('#demoBanner').hidden=false; }
   applyLanguage((db.profile&&db.profile.lang) || initialLanguage());
   try{ const t=localStorage.getItem('sportcoach-tab'); if(t && $('#tab-'+t)){ $$('#tabs button[data-tab]').forEach(b=>{ if(b.dataset.tab===t) b.click(); }); } }catch(e){}
   fillCheckinForm(today());
