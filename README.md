@@ -110,8 +110,8 @@ Einschlafzeit, Verpflegungs-Log und eine Körperkarte für Beschwerden.
 ## Datenschutz
 
 Deine Einträge bleiben in deinem Browser, auf Wunsch in einem Ordner auf deinem Rechner.
-Es gibt kein Konto und kein Tracking, und es wird nichts hochgeladen. Zwei Dinge kommen
-aus dem Netz:
+Es gibt kein Konto und kein Tracking, und von selbst wird nichts davon hochgeladen. Mit dem
+Netz hat die Vorschau nur hier zu tun:
 
 - **Die Seite selbst** liefert GitHub Pages aus, wenn du sie online öffnest.
 - **Karten:** Öffnest du eine Einheit mit GPS-Strecke, lädt dein Browser die Kartenbilder
@@ -121,6 +121,12 @@ aus dem Netz:
   selbst und deine Trainings- und Gesundheitsdaten werden nicht gesendet. Mit „Keine Karte“
   über der Strecke schaltest du das ab; die Wahl wird im Browser gemerkt. Beim ersten
   Öffnen ist die Karte an.
+- **Google Kalender, nur auf Klick:** Der Knopf „Google Kalender“ bei einem Event öffnet
+  `calendar.google.com` und übergibt dabei Titel, Datum und Uhrzeit, Art, Distanz, Ziel,
+  Notiz und Ort dieses Events. Ohne Klick wird nichts übergeben. Mit „.ics“ bekommst du
+  stattdessen eine Datei, ohne dass Daten an Google gehen.
+- **Feedback, nur auf Klick:** Die Links öffnen GitHub oder dein E-Mail-Programm und
+  übergeben keine Einträge.
 
 ## Feedback
 

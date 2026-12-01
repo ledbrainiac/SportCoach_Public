@@ -109,7 +109,8 @@ time to fall asleep, a fuelling log and a body map for aches and pains.
 ## Privacy
 
 Your entries stay in your browser, and optionally in a folder on your computer. There is
-no account and no tracking, and nothing is uploaded. Two things come from the network:
+no account and no tracking, and none of it is uploaded on its own. The preview uses the
+network only here:
 
 - **The page itself** is served by GitHub Pages when you open it online.
 - **Maps:** when you open a session with a GPS route, your browser loads the map images
@@ -119,6 +120,12 @@ no account and no tracking, and nothing is uploaded. Two things come from the ne
   address. The route itself and your training and health data are not sent. “No map”
   above the route turns this off; the choice is remembered in your browser. The map is
   on the first time you open a route.
+- **Google Calendar, only on click:** the “Google Calendar” button on an event opens
+  `calendar.google.com` and passes on that event's title, date and time, type, distance,
+  goal, note and location. Nothing is passed on without a click. With “.ics” you get a
+  file instead, and no data goes to Google.
+- **Feedback, only on click:** the links open GitHub or your email program and pass on
+  none of your entries.
 
 ## Feedback
 
