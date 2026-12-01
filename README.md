@@ -8,7 +8,12 @@
   Ein persönliches Lauf-Cockpit, das Training, Erholung und Befinden zusammenführt
   und dir jeden Tag sagt, ob heute Training dran ist.<br>
   <strong><a href="https://ledbrainiac.github.io/SportCoach_Public/">Im Browser ausprobieren</a></strong>
-  · <a href="https://github.com/ledbrainiac/SportCoach_Public/issues/new?template=feedback.yml">Feedback geben</a>
+  · <a href="mailto:brams@posteo.de?subject=SportCoach%20Feedback">Feedback per E-Mail</a>
+  · <a href="https://github.com/ledbrainiac/SportCoach_Public/issues/new?template=feedback.yml">Feedback auf GitHub</a>
+</p>
+
+<p align="center">
+  <img src="docs/bilder/rundgang.gif" width="860" alt="Rundgang: Heute, Erholung, Laufen, Belastung">
 </p>
 
 ---
@@ -16,23 +21,89 @@
 ## Was ist das?
 
 Ein früher Stand von SportCoach zum Ausprobieren. Die App startet mit Beispieldaten,
-damit du sofort sehen kannst, wie sie funktioniert:
+damit du sofort sehen kannst, wie sie funktioniert. Mit **„Demo entfernen“** beginnst du
+mit deinen eigenen Daten:
 
-- **Heute:** Kann ich heute trainieren? Tagesbereitschaft aus Belastung, HRV, Ruhepuls und Befinden.
-- **Erholung:** HRV, Ruhepuls, Schlaf und Befinden auf einer Zeitachse.
-- **Laufen:** Umfang, Tempo bei gleicher Herzfrequenz, Wettkampfprognose.
-- **Belastung:** Trainingslast pro Tag und Belastungsquote.
-- **Plan und Wettkämpfe:** Trainingsplan, Kalender, Ziele und Rekorde.
-- **Eigene Daten:** FIT-Dateien deiner Uhr importieren oder Werte von Hand eintragen.
+- **FIT-Dateien deiner Uhr laden:** unter *Daten & Einstellungen → Importe → FIT-Dateien wählen*.
+  Mehrfachauswahl ist möglich, Duplikate werden erkannt.
+- **Werte von Hand eintragen:** Check-in am Morgen, Tagesprotokoll, Körperkarte, Einheiten.
 
-Die Vorschau ist eine einzelne HTML-Datei. Du kannst sie auch herunterladen und
-lokal öffnen. Am besten läuft sie in Chrome oder Edge.
+Die Vorschau ist eine einzelne HTML-Datei. Du kannst sie auch herunterladen und lokal
+öffnen. Am besten läuft sie in Chrome oder Edge.
+
+## Einblicke
+
+### Kann ich heute trainieren?
+
+Die Startseite fasst Belastung, HRV, Ruhepuls und Befinden zu einer Tagesbereitschaft
+zusammen, zeigt die Belastungsquote und die nächsten sieben Tage.
+
+<img src="docs/bilder/heute.png" alt="Seite Heute mit Tagesbereitschaft, Belastungsquote und Wochenübersicht">
+
+### Erholung auf einer Zeitachse
+
+HRV, Ruhepuls, Schlaf und Befinden liegen übereinander. Fährst du über ein Diagramm,
+folgt der Cursor in allen anderen mit, so siehst du Zusammenhänge sofort.
+
+<img src="docs/bilder/erholung.png" alt="Seite Erholung mit Kennzahlen und Verläufen">
+
+<p align="center">
+  <img src="docs/bilder/diagramm-cursor.gif" width="860" alt="Animierter Cursor über dem Ruhepuls-Diagramm mit Tageswerten">
+</p>
+
+### Laufen und Belastung
+
+<table>
+  <tr>
+    <td><img src="docs/bilder/laufen.png" alt="Seite Laufen mit Wochenumfang, Tempo und Prognose"></td>
+    <td><img src="docs/bilder/belastung.png" alt="Seite Belastung mit Trainingslast pro Tag und Belastungsquote"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Laufen:</b> Umfang gegenüber dem Plan, Tempo bei gleicher Herzfrequenz, Prognose</sub></td>
+    <td align="center"><sub><b>Belastung:</b> Last pro Tag, akute und chronische Last, Monotonie</sub></td>
+  </tr>
+</table>
+
+### Trainingsübersicht
+
+<table>
+  <tr>
+    <td><img src="docs/bilder/einheiten.png" alt="Liste der letzten Läufe"></td>
+    <td><img src="docs/bilder/training.png" alt="Trainingszeit pro Woche nach Art"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Einheiten:</b> alle Läufe mit Distanz, Pace, Herzfrequenz und RPE</sub></td>
+    <td align="center"><sub><b>Kraft & Training:</b> Trainingszeit pro Woche nach Art</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/bilder/kalender.png" alt="Monatskalender mit Plan und Einheiten"></td>
+    <td><img src="docs/bilder/rekorde.png" alt="Bestzeiten und Ranglisten"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Kalender:</b> Plan, Termine und erledigte Einheiten im Monat</sub></td>
+    <td align="center"><sub><b>Rekorde:</b> Bestzeiten und Top 10 je Kennzahl</sub></td>
+  </tr>
+</table>
+
+### Experimentelle Auswertungen
+
+Neue Ideen zum Ausprobieren, zum Beispiel HF-Drift, HRV-Schwankung, Monotonie und Strain,
+Einschlafzeit, Verpflegungs-Log und eine Körperkarte für Beschwerden.
+
+<img src="docs/bilder/experimentell.png" alt="Übersicht der experimentellen Auswertungen">
+
+### Dunkel oder hell
+
+<p align="center">
+  <img src="docs/bilder/hell-dunkel.gif" width="860" alt="Wechsel zwischen dunkler und heller Darstellung">
+</p>
+
+<sub>Alle Bilder zeigen die eingebauten Beispieldaten.</sub>
 
 ## Datenschutz
 
 Alles bleibt in deinem Browser. Es gibt kein Konto, keinen Server und kein Tracking.
-Deine Einträge werden nur lokal gespeichert, auf Wunsch in einem Ordner auf deinem
-Rechner.
+Deine Einträge werden nur lokal gespeichert, auf Wunsch in einem Ordner auf deinem Rechner.
 
 ## Feedback
 
@@ -42,8 +113,9 @@ Mich interessiert vor allem:
 - Was fehlt dir für dein Training?
 - Welche Uhr nutzt du?
 
-[Feedback geben](https://github.com/ledbrainiac/SportCoach_Public/issues/new?template=feedback.yml)
-(dafür brauchst du ein kostenloses GitHub-Konto).
+Schreib mir an **[brams@posteo.de](mailto:brams@posteo.de?subject=SportCoach%20Feedback)**
+oder nutze die [Feedback-Vorlage auf GitHub](https://github.com/ledbrainiac/SportCoach_Public/issues/new?template=feedback.yml).
+Bitte schick keine Gesundheitsdaten mit.
 
 ## Wie es weitergeht
 
