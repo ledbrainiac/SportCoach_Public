@@ -108,8 +108,24 @@ time to fall asleep, a fuelling log and a body map for aches and pains.
 
 ## Privacy
 
-Everything stays in your browser. There is no account, no server and no tracking.
-Your entries are stored locally only, and optionally in a folder on your computer.
+Your entries stay in your browser, and optionally in a folder on your computer. There is
+no account and no tracking, and none of it is uploaded on its own. The preview uses the
+network only here:
+
+- **The page itself** is served by GitHub Pages when you open it online.
+- **Maps:** when you open a session with a GPS route, your browser loads the map images
+  (tiles) from `sgx.geodatenzentrum.de` (German Federal Agency for Cartography and
+  Geodesy). The requests contain the map type, zoom level and tile numbers, i.e. the
+  approximate location of the route; as with any request, the server also sees your IP
+  address. The route itself and your training and health data are not sent. “No map”
+  above the route turns this off; the choice is remembered in your browser. The map is
+  on the first time you open a route.
+- **Google Calendar, only on click:** the “Google Calendar” button on an event opens
+  `calendar.google.com` and passes on that event's title, date and time, type, distance,
+  goal, note and location. Nothing is passed on without a click. With “.ics” you get a
+  file instead, and no data goes to Google.
+- **Feedback, only on click:** the links open GitHub or your email program and pass on
+  none of your entries.
 
 ## Feedback
 
@@ -135,3 +151,5 @@ SportCoach gives training recommendations and does not provide diagnoses. For sy
 such as chest pain, shortness of breath or fever, please see a doctor.
 
 © 2026 ledbrainiac. All rights reserved. Viewing and trying it out is explicitly welcome.
+
+The shapes of the body figure come from MuscleMap (MIT License): [LICENSE-MuscleMap.txt](LICENSE-MuscleMap.txt).
