@@ -137,3 +137,5 @@ wie Brustschmerz, Atemnot oder Fieber gehört die Entscheidung zu einer Ärztin 
 einem Arzt.
 
 © 2026 ledbrainiac. Alle Rechte vorbehalten. Ansehen und Ausprobieren ausdrücklich erwünscht.
+
+Die Formen der Körperfigur stammen aus MuscleMap (MIT-Lizenz): [LICENSE-MuscleMap.txt](LICENSE-MuscleMap.txt).

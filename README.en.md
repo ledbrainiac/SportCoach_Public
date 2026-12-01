@@ -135,3 +135,5 @@ SportCoach gives training recommendations and does not provide diagnoses. For sy
 such as chest pain, shortness of breath or fever, please see a doctor.
 
 © 2026 ledbrainiac. All rights reserved. Viewing and trying it out is explicitly welcome.
+
+The shapes of the body figure come from MuscleMap (MIT License): [LICENSE-MuscleMap.txt](LICENSE-MuscleMap.txt).
