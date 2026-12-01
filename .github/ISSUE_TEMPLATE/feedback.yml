@@ -1,0 +1,49 @@
+name: Feedback
+description: Sag uns, was dir an SportCoach gefällt und was fehlt.
+title: "Feedback: "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke, dass du SportCoach ausprobierst! Alle Felder sind freiwillig.
+        Bitte keine Gesundheitsdaten oder andere persönliche Daten eintragen – Issues sind öffentlich.
+  - type: textarea
+    id: gut
+    attributes:
+      label: Was gefällt dir?
+  - type: textarea
+    id: unklar
+    attributes:
+      label: Was ist unklar oder stört dich?
+  - type: textarea
+    id: fehlt
+    attributes:
+      label: Was fehlt dir für dein Training?
+  - type: dropdown
+    id: uhr
+    attributes:
+      label: Welche Uhr nutzt du?
+      multiple: true
+      options:
+        - COROS
+        - Garmin
+        - Apple Watch
+        - Polar
+        - Suunto
+        - Huawei
+        - Samsung
+        - Google Pixel Watch / Fitbit
+        - Amazfit
+        - WHOOP
+        - Andere
+        - Keine
+  - type: dropdown
+    id: geraet
+    attributes:
+      label: Auf welchem Gerät hast du es ausprobiert?
+      multiple: true
+      options:
+        - Computer
+        - Tablet
+        - Handy
