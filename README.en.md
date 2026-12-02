@@ -117,6 +117,14 @@ The page itself only scrolls down; wide tables and the week strip are swiped sid
 sidebar, under *Data & settings* or in the command palette. The choice applies to that
 device only and is remembered in the browser; two-finger zoom still works as well.
 
+### Card IDs
+
+Every card carries a short fixed ID by topic in its header, for example **L2** for the load
+ratio or **R1** for HRV (L load, R recovery, F form & performance, G health, P planning,
+D data; E1–E14 are cards in the test phase). The same thing has the same ID on every page.
+Ctrl+K plus the ID jumps to the card; the full list is under *Data & settings → Card IDs*
+and in [docs/kennungen.md](docs/kennungen.md) (German).
+
 <sub>All images show the built-in sample data.</sub>
 
 ## iPad and iPhone

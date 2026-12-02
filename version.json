@@ -1,9 +1,16 @@
 {
   "edition": "public",
-  "version": "2026.12.02.7",
+  "version": "2026.12.02.8",
   "date": "2026-12-02",
   "download": "https://raw.githubusercontent.com/ledbrainiac/SportCoach_Public/main/index.html",
   "changes": [
+    {
+      "id": "modul-kennungen",
+      "v": "2026.12.02.8",
+      "date": "2026-12-02",
+      "de": "Feste Kennungen für alle Karten nach Thema (L Last, R Regeneration, F Form, G Gesundheit, P Planung, D Daten): Chip im Kartenkopf, Sprung mit Strg+K, Übersicht unter Daten",
+      "en": "Fixed IDs for all cards by topic (L load, R recovery, F form, G health, P planning, D data): chip in the card header, jump with Ctrl+K, overview under Data"
+    },
     {
       "id": "warum-links",
       "v": "2026.12.02.7",
