@@ -1,9 +1,16 @@
 {
   "edition": "public",
-  "version": "2026.12.02.6",
+  "version": "2026.12.02.7",
   "date": "2026-12-02",
   "download": "https://raw.githubusercontent.com/ledbrainiac/SportCoach_Public/main/index.html",
   "changes": [
+    {
+      "id": "warum-links",
+      "v": "2026.12.02.7",
+      "date": "2026-12-02",
+      "de": "„Warum?“ auf Heute: direkte Links zu Einheiten ohne RPE und zu den genannten Stellen, HRV-Zeilen nennen ihre Basis, fehlende RPE zählt nur noch für die letzten 8 Wochen",
+      "en": "“Why?” on Today: direct links to sessions without RPE and to the places mentioned, HRV lines name their basis, missing RPE only counts for the last 8 weeks"
+    },
     {
       "id": "ipad-webapp",
       "v": "2026.12.02.6",
