@@ -104,6 +104,15 @@ time to fall asleep, a fuelling log and a body map for aches and pains.
   <img src="docs/bilder/en/dark-light.gif" width="860" alt="Switching between dark and light mode">
 </p>
 
+### On a phone and in three sizes
+
+On narrow screens the icon sidebar stays on the left and scrolls by itself; a long press
+shows an entry's name, and the framed icon at the bottom slides the sidebar in with labels.
+The page itself only scrolls down; wide tables and the week strip are swiped sideways. The
+**view size** (Small, Normal, Large) is switched with the “A A” icon at the bottom of the
+sidebar, under *Data & settings* or in the command palette. The choice applies to that
+device only and is remembered in the browser; two-finger zoom still works as well.
+
 <sub>All images show the built-in sample data.</sub>
 
 ## Privacy
