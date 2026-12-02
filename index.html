@@ -973,6 +973,8 @@ svg text.endlbl{font-size:max(var(--fmin),11px*var(--fz));font-weight:650;fill:v
   input,select,textarea{max-width:100%;min-width:0}
   .filters>label{min-width:0;max-width:100%}
   .filters select{max-width:calc(100vw - var(--railw) - 110px)!important}
+  /* Aktivität: lange Schuhnamen und Bestwert-Hinweise umbrechen statt über den Rand */
+  .actedit label{min-width:0;max-width:100%} .facts .badge{display:block;white-space:normal;max-width:100%;height:auto;padding:5px 12px;border-radius:14px} .facts .badge::before{display:inline-block;margin-right:6px;vertical-align:1px}
 }
 /* Kennzahl-Kacheln am Handy: so viele Spalten, wie bei der gewählten Schriftgröße passen (Groß bei 320 px = einspaltig) */
 @media (max-width:700px){ .tiles{grid-template-columns:repeat(auto-fill,minmax(min(calc(138px*var(--fz)),100%),1fr))} .tile .v,.tile .d,.tile .st{overflow-wrap:anywhere;flex-wrap:wrap;min-width:0} }
