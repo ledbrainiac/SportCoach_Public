@@ -94,7 +94,8 @@ one chart and the cursor follows in all the others, so connections jump out.
 ### Experimental analyses
 
 New ideas to try, such as heart rate drift, HRV variability, monotony and strain,
-time to fall asleep, a fuelling log and a body map for aches and pains.
+time to fall asleep, a fuelling log, a body map for aches and pains and the **form curve (E14)**:
+fitness, fatigue and form, as history or projected from the active plan up to the chosen race.
 
 <img src="docs/bilder/en/experimental.png" alt="Overview of experimental analyses">
 

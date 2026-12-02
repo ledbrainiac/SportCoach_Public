@@ -95,7 +95,9 @@ folgt der Cursor in allen anderen mit, so siehst du Zusammenhänge sofort.
 ### Experimentelle Auswertungen
 
 Neue Ideen zum Ausprobieren, zum Beispiel HF-Drift, HRV-Schwankung, Monotonie und Strain,
-Einschlafzeit, Verpflegungs-Log und eine Körperkarte für Beschwerden.
+Einschlafzeit, Verpflegungs-Log, eine Körperkarte für Beschwerden und die **Form-Kurve (E14)**:
+Fitness, Ermüdung und Form, im Verlauf oder vorausgerechnet aus dem aktiven Plan bis zum
+gewählten Wettkampf.
 
 <img src="docs/bilder/experimentell.png" alt="Übersicht der experimentellen Auswertungen">
 
