@@ -1,9 +1,16 @@
 {
   "edition": "public",
-  "version": "2026.12.02.5",
+  "version": "2026.12.02.6",
   "date": "2026-12-02",
   "download": "https://raw.githubusercontent.com/ledbrainiac/SportCoach_Public/main/index.html",
   "changes": [
+    {
+      "id": "ipad-webapp",
+      "v": "2026.12.02.6",
+      "date": "2026-12-02",
+      "de": "iPad und iPhone: als App auf den Home-Bildschirm, Anzeige „Speicher dauerhaft“, Erinnerung an die Sicherung ohne Datenordner",
+      "en": "iPad and iPhone: add to the Home Screen as an app, “persistent storage” status, backup reminder when no data folder is connected"
+    },
     {
       "id": "e2-arbeitsspur",
       "v": "2026.12.02.5",

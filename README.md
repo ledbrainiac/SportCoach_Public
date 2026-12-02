@@ -36,7 +36,10 @@ mit deinen eigenen Daten:
 Browsers; umstellen kannst du unter *Daten & Einstellungen*.
 
 Die Vorschau ist eine einzelne HTML-Datei. Du kannst sie auch herunterladen und lokal
-öffnen. Am besten läuft sie in Chrome oder Edge.
+öffnen. Am Rechner läuft sie am besten in Chrome oder Edge: Nur dort kannst du einen
+Datenordner verbinden, in dem die App deine Daten als Datei speichert. In Firefox und Safari
+und auf [iPad und iPhone](#ipad-und-iphone) bleiben die Daten im Browser-Speicher, die
+Sicherung ist dann der JSON-Export.
 
 ## Einblicke
 
@@ -119,9 +122,40 @@ gemerkt; der Zoom mit zwei Fingern geht zusätzlich.
 
 <sub>Alle Bilder zeigen die eingebauten Beispieldaten.</sub>
 
+## iPad und iPhone
+
+SportCoach läuft auch auf iPad und iPhone, am besten als App auf dem Home-Bildschirm:
+
+1. Den Link **<https://ledbrainiac.github.io/SportCoach_Public/>** in **Safari** öffnen.
+2. Auf das Teilen-Symbol tippen und **„Zum Home-Bildschirm“** wählen.
+3. SportCoach über das neue Symbol starten. Die App öffnet sich dann ohne Adressleiste.
+
+Was dort anders ist:
+
+- **Kein Datenordner.** iPadOS und iOS geben Webseiten keinen Zugriff auf einen Ordner; das gilt
+  auch für Chrome und Edge, die dort dieselbe Technik wie Safari nutzen. Deine Daten liegen im
+  Speicher des Browsers bzw. der App auf dem Home-Bildschirm.
+- **Die 7-Tage-Regel von Safari.** Safari darf die Daten einer Website löschen, wenn du sie
+  7 Tage lang nicht öffnest. Für eine App auf dem Home-Bildschirm gilt das nicht. Deshalb zeigt
+  SportCoach in Safari einmal einen Hinweis dazu.
+- **Die App auf dem Home-Bildschirm beginnt mit eigenem Speicher.** Was du vorher in Safari
+  eingetragen hast, nimmst du mit *JSON exportieren* dort und *JSON importieren* in der App mit.
+- **Sicherung über den JSON-Export.** Unter *Daten & Einstellungen → Speicherort* steht, ob der
+  Speicher als dauerhaft gilt und wann du zuletzt exportiert hast. Ist der letzte Export älter als
+  7 Tage, erinnert dich die App auf der Seite *Heute*; „Jetzt sichern“ öffnet das Teilen-Menü, dort
+  „In Dateien sichern“ wählen. „Später erinnern“ blendet den Hinweis für 3 Tage aus.
+- **FIT-Dateien über die Dateien-App.** Lege die Dateien deiner Uhr in der Dateien-App ab (zum
+  Beispiel in iCloud Drive oder „Auf meinem iPad“) und wähle sie unter *Importe → FIT-Dateien wählen*.
+- **Updates:** Die App lädt beim Start die aktuelle Fassung von GitHub Pages. „Nach Update suchen“
+  funktioniert wie am Rechner. Ohne Netz startet die App nicht, denn sie speichert sich nicht
+  selbst auf dem Gerät.
+
+Alles Weitere, also Karten, Kalender und Sprache, funktioniert wie am Rechner.
+
 ## Datenschutz
 
 Deine Einträge bleiben in deinem Browser, auf Wunsch in einem Ordner auf deinem Rechner.
+Auch die Sicherungs-Erinnerung und die Anzeige „Speicher dauerhaft“ arbeiten nur auf deinem Gerät.
 Es gibt kein Konto und kein Tracking, und von selbst wird nichts davon hochgeladen. Mit dem
 Netz hat die Vorschau nur hier zu tun:
 

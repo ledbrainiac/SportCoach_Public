@@ -35,7 +35,10 @@ see right away how it works. Click **“Remove demo”** to start with your own 
 you can switch under *Data & settings*.
 
 The preview is a single HTML file. You can also download it and open it locally.
-It works best in Chrome or Edge.
+On a computer it works best in Chrome or Edge: only there can you connect a data folder in
+which the app stores your data as a file. In Firefox and Safari and on
+[iPad and iPhone](#ipad-and-iphone) the data stays in the browser storage, and the JSON export
+is your backup.
 
 ## A look inside
 
@@ -116,9 +119,40 @@ device only and is remembered in the browser; two-finger zoom still works as wel
 
 <sub>All images show the built-in sample data.</sub>
 
+## iPad and iPhone
+
+SportCoach also runs on iPad and iPhone, best as an app on the Home Screen:
+
+1. Open **<https://ledbrainiac.github.io/SportCoach_Public/>** in **Safari**.
+2. Tap the Share icon and choose **“Add to Home Screen”**.
+3. Start SportCoach from the new icon. The app then opens without the address bar.
+
+What is different there:
+
+- **No data folder.** iPadOS and iOS do not give web pages access to a folder; this also applies
+  to Chrome and Edge, which use the same engine as Safari there. Your data lives in the storage
+  of the browser or of the Home Screen app.
+- **Safari’s 7-day rule.** Safari may delete a website’s data if you do not open it for 7 days.
+  This does not apply to an app on the Home Screen. That is why SportCoach shows a note about it
+  once in Safari.
+- **The Home Screen app starts with its own storage.** Take along what you entered in Safari
+  before with *Export JSON* there and *Import JSON* in the app.
+- **Backup via JSON export.** *Data & settings → Storage location* shows whether the storage counts
+  as persistent and when you last exported. If the last export is older than 7 days, the app
+  reminds you on the *Today* page; “Back up now” opens the share sheet, choose “Save to Files”
+  there. “Remind me later” hides the note for 3 days.
+- **FIT files via the Files app.** Put your watch’s files into the Files app (for example iCloud
+  Drive or “On My iPad”) and pick them under *Imports → Choose FIT files*.
+- **Updates:** On start the app loads the current version from GitHub Pages. “Check for updates”
+  works as on a computer. Without a network connection the app does not start, because it does
+  not store itself on the device.
+
+Everything else, such as maps, calendar and language, works as on a computer.
+
 ## Privacy
 
-Your entries stay in your browser, and optionally in a folder on your computer. There is
+Your entries stay in your browser, and optionally in a folder on your computer. The backup
+reminder and the “persistent storage” status also work on your device only. There is
 no account and no tracking, and none of it is uploaded on its own. The preview uses the
 network only here:
 
