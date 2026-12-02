@@ -134,8 +134,28 @@ network only here:
   `calendar.google.com` and passes on that event's title, date and time, type, distance,
   goal, note and location. Nothing is passed on without a click. With “.ics” you get a
   file instead, and no data goes to Google.
+- **Check for updates, only on click:** the button under *Data & settings → Version and
+  updates* loads the small file `version.json` from `raw.githubusercontent.com` (GitHub),
+  without any data, identifiers or cookies. “Download new edition” fetches the new `index.html`
+  from there. The app never checks for updates on its own.
 - **Feedback, only on click:** the links open GitHub or your email program and pass on
   none of your entries.
+
+## Updates
+
+Under *Data & settings → Version and updates* you see your version (format `YYYY.MM.DD.n`)
+and the change list. **“Check for updates”** asks GitHub, but only when you click. If there is
+a newer edition, the app shows what is new:
+
+- **Online edition** (GitHub Pages): reload the page, if needed with Ctrl+F5.
+- **Downloaded file:** first “Back up data (export JSON)”, then “Download new edition” and
+  replace the old HTML file with the new one. Your data is kept, because it lives in the
+  browser storage or the data folder, not in the HTML file. Open the new file in the same
+  browser.
+
+For contributors: `version.json` must match `APP_VERSION` and `CHANGES` in `index.html`.
+`python3 werkzeuge/version_pruefen.py` checks this (it also runs on every pull request);
+`--schreiben` regenerates `version.json`.
 
 ## Feedback
 

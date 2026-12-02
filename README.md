@@ -137,8 +137,28 @@ Netz hat die Vorschau nur hier zu tun:
   `calendar.google.com` und übergibt dabei Titel, Datum und Uhrzeit, Art, Distanz, Ziel,
   Notiz und Ort dieses Events. Ohne Klick wird nichts übergeben. Mit „.ics“ bekommst du
   stattdessen eine Datei, ohne dass Daten an Google gehen.
+- **Nach Update suchen, nur auf Klick:** Der Knopf unter *Daten & Einstellungen → Version und
+  Updates* lädt die kleine Datei `version.json` von `raw.githubusercontent.com` (GitHub), ohne
+  Daten, Kennungen oder Cookies. „Neue Fassung herunterladen“ holt dort die neue `index.html`.
+  Von selbst fragt die App nie nach Updates.
 - **Feedback, nur auf Klick:** Die Links öffnen GitHub oder dein E-Mail-Programm und
   übergeben keine Einträge.
+
+## Updates
+
+Unter *Daten & Einstellungen → Version und Updates* siehst du deine Version
+(Format `JJJJ.MM.TT.n`) und die Änderungsliste. **„Nach Update suchen“** fragt GitHub, aber nur,
+wenn du klickst. Gibt es eine neuere Fassung, zeigt die App, was neu ist:
+
+- **Online-Fassung** (GitHub Pages): Seite neu laden, notfalls mit Strg+F5.
+- **Heruntergeladene Datei:** erst „Daten sichern (JSON exportieren)“, dann „Neue Fassung
+  herunterladen“ und die alte HTML-Datei durch die neue ersetzen. Deine Daten bleiben erhalten,
+  denn sie liegen im Browser-Speicher bzw. im Datenordner, nicht in der HTML-Datei. Öffne die
+  neue Datei im selben Browser.
+
+Für Beitragende: `version.json` muss zu `APP_VERSION` und `CHANGES` in `index.html` passen.
+`python3 werkzeuge/version_pruefen.py` prüft das (läuft auch bei jedem Pull Request),
+`--schreiben` erzeugt `version.json` neu.
 
 ## Feedback
 

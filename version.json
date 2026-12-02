@@ -1,0 +1,85 @@
+{
+  "edition": "public",
+  "version": "2026.12.02.4",
+  "date": "2026-12-02",
+  "download": "https://raw.githubusercontent.com/ledbrainiac/SportCoach_Public/main/index.html",
+  "changes": [
+    {
+      "id": "version-abgleich",
+      "v": "2026.12.02.4",
+      "date": "2026-12-02",
+      "de": "Version, Änderungsliste und „Nach Update suchen“ (nur auf Klick)",
+      "en": "Version, change list and “Check for updates” (on click only)"
+    },
+    {
+      "id": "e14-verlauf-prognose",
+      "v": "2026.12.02.3",
+      "date": "2026-12-02",
+      "de": "E14 Form-Kurve: Ansichten Verlauf und Prognose, eigener Zeitraum",
+      "en": "E14 form curve: history and forecast views, custom range"
+    },
+    {
+      "id": "e14-formkurve",
+      "v": "2026.12.02.3",
+      "date": "2026-12-02",
+      "de": "E14 Form-Kurve: Fitness, Ermüdung und Form mit Vorausrechnung bis zu den Wettkämpfen",
+      "en": "E14 form curve: fitness, fatigue and form projected to the races"
+    },
+    {
+      "id": "gitignore",
+      "v": "2026.12.02.2",
+      "date": "2026-12-02",
+      "de": "Repository: persönliche Daten, Exporte und Zugangsdaten werden nie eingecheckt",
+      "en": "Repository: personal data, exports and credentials are never checked in"
+    },
+    {
+      "id": "ansichtsgroesse",
+      "v": "2026.12.02.1",
+      "date": "2026-12-02",
+      "de": "Ansichtsgröße in drei Stufen (Klein, Normal, Groß)",
+      "en": "View size in three steps (small, normal, large)"
+    },
+    {
+      "id": "handy-ansicht",
+      "v": "2026.12.02.1",
+      "date": "2026-12-02",
+      "de": "Handy-Ansicht: Leiste bleibt fest links, Inhalt passt sich an",
+      "en": "Phone view: the rail stays fixed on the left, content adapts"
+    },
+    {
+      "id": "netz-hinweise",
+      "v": "2026.12.01.3",
+      "date": "2026-12-01",
+      "de": "Hinweise, wann die Vorschau das Netz nutzt (Kartenkacheln, Google Kalender nur auf Klick)",
+      "en": "Notes on when the preview uses the network (map tiles, Google Calendar on click only)"
+    },
+    {
+      "id": "koerperkarte-teile",
+      "v": "2026.12.01.3",
+      "date": "2026-12-01",
+      "de": "Körperkarte: Bauch und Unterarm einzeln wählbar",
+      "en": "Body map: abdomen and forearm selectable in parts"
+    },
+    {
+      "id": "koerperfigur-musclemap",
+      "v": "2026.12.01.3",
+      "date": "2026-12-01",
+      "de": "Körperfigur mit Formen aus MuscleMap (MIT) und Hervorhebung der Auswahl",
+      "en": "Body figure with MuscleMap shapes (MIT) and highlighted selection"
+    },
+    {
+      "id": "demo-daten",
+      "v": "2026.12.01.2",
+      "date": "2026-12-01",
+      "de": "Demo-Daten: fiktiver Halbmarathon, Woche 7 von 26 im Coach-Plan",
+      "en": "Demo data: fictional half marathon, week 7 of 26 in the coach plan"
+    },
+    {
+      "id": "basis-2026-11",
+      "v": "2026.12.01.1",
+      "date": "2026-12-01",
+      "de": "Öffentliche Vorschau mit den Grundfunktionen bis Ende November 2026",
+      "en": "Public preview with the core features up to the end of November 2026"
+    }
+  ]
+}
