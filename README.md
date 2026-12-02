@@ -105,6 +105,16 @@ Einschlafzeit, Verpflegungs-Log und eine Körperkarte für Beschwerden.
   <img src="docs/bilder/hell-dunkel.gif" width="860" alt="Wechsel zwischen dunkler und heller Darstellung">
 </p>
 
+### Am Handy und in drei Größen
+
+Auf schmalen Bildschirmen bleibt die Leiste mit den Symbolen links stehen und scrollt in
+sich; langes Drücken zeigt den Namen eines Eintrags, das Symbol mit dem Rahmen unten blendet
+die Leiste mit Beschriftung ein. Die Seite selbst scrollt nur nach unten, breite Tabellen
+und die Wochenleiste wischst du seitlich. Die **Ansichtsgröße** (Klein, Normal, Groß)
+schaltest du mit dem Symbol „A A“ unten in der Leiste, unter *Daten & Einstellungen* oder
+in der Befehlspalette um. Die Wahl gilt nur für das jeweilige Gerät und wird im Browser
+gemerkt; der Zoom mit zwei Fingern geht zusätzlich.
+
 <sub>Alle Bilder zeigen die eingebauten Beispieldaten.</sub>
 
 ## Datenschutz
