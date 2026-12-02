@@ -120,6 +120,15 @@ schaltest du mit dem Symbol „A A“ unten in der Leiste, unter *Daten & Einste
 in der Befehlspalette um. Die Wahl gilt nur für das jeweilige Gerät und wird im Browser
 gemerkt; der Zoom mit zwei Fingern geht zusätzlich.
 
+### Kennungen der Karten
+
+Jede Karte trägt oben eine kurze feste Kennung nach ihrem Thema, zum Beispiel **L2** für die
+Belastungsquote oder **R1** für die HRV (L Last, R Regeneration, F Form & Leistung,
+G Gesundheit, P Planung, D Daten; E1–E14 sind Karten in der Testphase). Dieselbe Sache hat
+auf jeder Seite dieselbe Kennung. Strg+K und die Kennung springt zur Karte; die ganze Liste
+steht unter *Daten & Einstellungen → Kennungen der Karten* und in
+[docs/kennungen.md](docs/kennungen.md).
+
 <sub>Alle Bilder zeigen die eingebauten Beispieldaten.</sub>
 
 ## iPad und iPhone
