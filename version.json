@@ -1,9 +1,16 @@
 {
   "edition": "public",
-  "version": "2026.12.02.4",
+  "version": "2026.12.02.5",
   "date": "2026-12-02",
   "download": "https://raw.githubusercontent.com/ledbrainiac/SportCoach_Public/main/index.html",
   "changes": [
+    {
+      "id": "e2-arbeitsspur",
+      "v": "2026.12.02.5",
+      "date": "2026-12-02",
+      "de": "E2-Zeitleiste: eigene Spur „Arbeit“ mit Arbeitsstress der Uhr, Training ausgespart, beschriftete Grenzlinien für Koffein und Essen",
+      "en": "E2 timeline: own “Work” lane with the watch’s work stress, training left out, labelled cut-off lines for caffeine and food"
+    },
     {
       "id": "version-abgleich",
       "v": "2026.12.02.4",
