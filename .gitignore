@@ -1,0 +1,36 @@
+# Persönliche Daten gehören nie in dieses öffentliche Repository
+# (Gesundheitsdaten, FIT/GPX/TCX-Dateien, Exporte, Sicherungen)
+/daten/
+/sicherungen/
+/backup/
+*.fit
+*.FIT
+*.gpx
+*.tcx
+*.zip
+sportcoach-daten*.json
+*.vor-*
+
+# Interne Notizen und Übergaben
+/sportcoach-vergleich.md
+
+# Zugangsdaten
+.env
+.env.*
+*.key
+*.pem
+
+# Temporäre Dateien, Editor- und Systemdateien
+__pycache__/
+*.pyc
+*~
+*.tmp
+*.bak
+*.swp
+.~lock.*#
+.directory
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
