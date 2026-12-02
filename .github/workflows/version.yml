@@ -1,0 +1,14 @@
+name: Version prüfen
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: version.json passt zu APP_VERSION und CHANGES
+        run: python3 werkzeuge/version_pruefen.py
