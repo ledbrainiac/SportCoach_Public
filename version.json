@@ -1,9 +1,16 @@
 {
   "edition": "public",
-  "version": "2026.12.02.8",
-  "date": "2026-12-02",
+  "version": "2026.12.03.1",
+  "date": "2026-12-03",
   "download": "https://raw.githubusercontent.com/ledbrainiac/SportCoach_Public/main/index.html",
   "changes": [
+    {
+      "id": "leiste-ohne-e",
+      "v": "2026.12.03.1",
+      "date": "2026-12-03",
+      "de": "Leiste ohne E1–E14: die experimentellen Karten stehen nur noch auf der Seite Experimentell, dort mit eigener Schnellnavigation",
+      "en": "Rail without E1–E14: the experimental cards now appear only on the Experimental page, with their own quick navigation there"
+    },
     {
       "id": "modul-kennungen",
       "v": "2026.12.02.8",
