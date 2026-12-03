@@ -144,8 +144,8 @@ What is different there:
   This does not apply to an app on the Home Screen. That is why SportCoach shows a note about it
   once in Safari.
 - **The Home Screen app starts with its own storage.** Take along what you entered in Safari
-  before with *Export JSON* there and *Import JSON* in the app.
-- **Backup via JSON export.** *Data & settings → Storage location* shows whether the storage counts
+  before with *Export JSON* or *Export encrypted* there and *Import* in the app.
+- **Backup via JSON export.** *Data & settings → Storage and security* shows whether the storage counts
   as persistent and when you last exported. If the last export is older than 7 days, the app
   reminds you on the *Today* page; “Back up now” opens the share sheet, choose “Save to Files”
   there. “Remind me later” hides the note for 3 days.
@@ -156,6 +156,36 @@ What is different there:
   not store itself on the device.
 
 Everything else, such as maps, calendar and language, works as on a computer.
+
+## Encryption
+
+Under *Data & settings → Storage and security* you can encrypt your data with a passphrase.
+SportCoach asks once, as soon as you remove the demo data or save your first own entry; you can
+change it there at any time later.
+
+- **What is protected:** when switched on, the browser storage holds only the encrypted form of
+  your data, including the drafts of the day log and the body map. On opening and after
+  15 minutes without input the app asks for the passphrase; “Lock now” does it by hand.
+- **The passphrase:** 5–6 random words are the safest choice, “Generate a suggestion” draws
+  them for you. It is not stored anywhere. **If you forget it, nobody can restore the data**,
+  not even we can. So write it down.
+- **Backup:** *Export encrypted* writes a file `sportcoach-YYYY-MM-DD.scx`. *Import* takes
+  `.scx` and the previous JSON and asks whether the data on the device is replaced or merged.
+  This is also how you move from a computer to an iPad.
+- **Switching off** requires the passphrase.
+- **On a computer with a connected data folder** the file in the folder stays readable; there
+  the switch protects the browser storage, the drafts and the exports. Without a data folder,
+  so also on iPad and iPhone, it applies to all data.
+- **Under the hood:** AES-256-GCM; the key is derived from the passphrase with PBKDF2-SHA256
+  (1,000,000 iterations) and exists only in memory. Everything runs in the browser (WebCrypto),
+  without third-party libraries and without the network. The file format is described in
+  [docs/export-format.md](docs/export-format.md) (German). A strict Content Security Policy
+  allows the page no external scripts and network connections only to the two destinations
+  named below (maps, version file).
+- **Limits:** the browser offers encryption only over `https://` or `localhost`. Where it is
+  missing (page opened over `http://` in a network), the switch is disabled and says so; the
+  app never silently continues unencrypted. While the app is unlocked, the data is in the
+  browser's memory. CSV and calendar exports are not encrypted.
 
 ## Privacy
 

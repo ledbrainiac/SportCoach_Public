@@ -148,8 +148,8 @@ Was dort anders ist:
   7 Tage lang nicht öffnest. Für eine App auf dem Home-Bildschirm gilt das nicht. Deshalb zeigt
   SportCoach in Safari einmal einen Hinweis dazu.
 - **Die App auf dem Home-Bildschirm beginnt mit eigenem Speicher.** Was du vorher in Safari
-  eingetragen hast, nimmst du mit *JSON exportieren* dort und *JSON importieren* in der App mit.
-- **Sicherung über den JSON-Export.** Unter *Daten & Einstellungen → Speicherort* steht, ob der
+  eingetragen hast, nimmst du mit *JSON exportieren* oder *Verschlüsselt exportieren* dort und *Importieren* in der App mit.
+- **Sicherung über den JSON-Export.** Unter *Daten & Einstellungen → Speicher und Sicherheit* steht, ob der
   Speicher als dauerhaft gilt und wann du zuletzt exportiert hast. Ist der letzte Export älter als
   7 Tage, erinnert dich die App auf der Seite *Heute*; „Jetzt sichern“ öffnet das Teilen-Menü, dort
   „In Dateien sichern“ wählen. „Später erinnern“ blendet den Hinweis für 3 Tage aus.
@@ -160,6 +160,36 @@ Was dort anders ist:
   selbst auf dem Gerät.
 
 Alles Weitere, also Karten, Kalender und Sprache, funktioniert wie am Rechner.
+
+## Verschlüsselung
+
+Unter *Daten & Einstellungen → Speicher und Sicherheit* kannst du deine Daten mit einer
+Passphrase verschlüsseln. SportCoach fragt einmal danach, sobald du die Demo-Daten entfernst
+oder den ersten eigenen Eintrag speicherst; später lässt es sich dort jederzeit ändern.
+
+- **Was geschützt ist:** Eingeschaltet liegt im Browser-Speicher nur noch die verschlüsselte
+  Form deiner Daten, auch die Entwürfe von Tagesprotokoll und Körperkarte. Beim Öffnen und nach
+  15 Minuten ohne Eingabe fragt die App nach der Passphrase; „Jetzt sperren“ geht auch von Hand.
+- **Die Passphrase:** Am sichersten sind 5–6 zufällige Wörter, „Vorschlag erzeugen“ würfelt sie
+  aus. Sie wird nirgends gespeichert. **Vergisst du sie, kann niemand die Daten
+  wiederherstellen**, auch wir nicht. Notiere sie also.
+- **Sicherung:** *Verschlüsselt exportieren* schreibt eine Datei `sportcoach-JJJJ-MM-TT.scx`.
+  *Importieren* nimmt `.scx` und das bisherige JSON und fragt, ob die Daten auf dem Gerät ersetzt
+  oder zusammengeführt werden. So ziehst du auch vom Rechner aufs iPad um.
+- **Ausschalten** geht nur mit der Passphrase.
+- **Am Rechner mit verbundenem Datenordner** bleibt die Datei im Ordner lesbar; der Schalter
+  schützt dort den Browser-Speicher, die Entwürfe und die Exporte. Ohne Datenordner, also auch
+  auf iPad und iPhone, gilt er für alle Daten.
+- **Technik:** AES-256-GCM, der Schlüssel entsteht mit PBKDF2-SHA256 (1 000 000 Durchläufe) aus
+  der Passphrase und liegt nur im Arbeitsspeicher. Alles läuft im Browser (WebCrypto), ohne
+  fremde Bibliothek und ohne Netz. Das Dateiformat steht in
+  [docs/export-format.md](docs/export-format.md). Eine strenge Content-Security-Policy erlaubt
+  der Seite keine fremden Skripte und Netzverbindungen nur zu den zwei unten genannten Zielen
+  (Karten, Versionsdatei).
+- **Grenzen:** Der Browser bietet die Verschlüsselung nur über `https://` oder `localhost` an.
+  Fehlt sie (Seite über `http://` im Netzwerk geöffnet), ist der Schalter gesperrt und sagt das;
+  es wird nie still unverschlüsselt weitergearbeitet. Solange die App entsperrt ist, liegen die
+  Daten im Arbeitsspeicher des Browsers. CSV- und Kalender-Exporte sind unverschlüsselt.
 
 ## Datenschutz
 

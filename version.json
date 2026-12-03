@@ -1,9 +1,16 @@
 {
   "edition": "public",
-  "version": "2026.12.03.1",
+  "version": "2026.12.03.2",
   "date": "2026-12-03",
   "download": "https://raw.githubusercontent.com/ledbrainiac/SportCoach_Public/main/index.html",
   "changes": [
+    {
+      "id": "verschluesselung",
+      "v": "2026.12.03.2",
+      "date": "2026-12-03",
+      "de": "Verschlüsselung der Daten (Format SCX1, AES-256-GCM mit Passphrase): Schalter und Sperre unter Daten, verschlüsselter Export und Import, Frage beim ersten eigenen Eintrag",
+      "en": "Data encryption (SCX1 format, AES-256-GCM with a passphrase): switch and lock under Data, encrypted export and import, question on the first own entry"
+    },
     {
       "id": "leiste-ohne-e",
       "v": "2026.12.03.1",
