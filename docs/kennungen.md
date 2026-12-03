@@ -119,7 +119,7 @@ SportCoach gibt es in mehreren Fassungen mit derselben Liste. Eine Karte, die es
 
 | Kennung | Name | Seite(n) | Kurzbeschreibung |
 |---|---|---|---|
-| D1 | Speicherort | Daten & Einstellungen | Datenordner verbinden, Sicherung und Export; Bestand der Daten. Kacheln: Datenordner, Daten seit. |
+| D1 | Speicher und Sicherheit (bis 03.12.2026 „Speicherort“) | Daten & Einstellungen | Datenordner verbinden, Verschlüsselung und Sperre, Sicherung und Export; Bestand der Daten. Kacheln: Datenordner, Daten seit. |
 | D2 | Aktivitäten importieren | Daten & Einstellungen | FIT-Dateien einlesen und den Eingang prüfen. |
 | D3 | Profil | Daten & Einstellungen | Alter, Gewicht, Größe. |
 | D4 | Version und Updates | Daten & Einstellungen | Version, Änderungsliste und Suche nach einer neueren Fassung (nur auf Klick). |
